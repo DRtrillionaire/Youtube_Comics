@@ -1,0 +1,21 @@
+{
+  "content_piece": {
+    "type": "short",
+    "title": "Final Crisis Part 7",
+    "duration_target": 50,
+    "word_count_target": 125,
+    "beat_summary": "Reality reborn through hope and will",
+    "hook": "Nothing will ever be the same",
+    "cliffhanger": "The real threat hasn't revealed itself",
+    "scheduled_datetime": "2025-11-01T09:00:00",
+    "filename": "final_crisis_short_07.mp4",
+    "status": "planned"
+  },
+  "video_file": "/Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/outputs/Final_Crisis/short/final.mp4",
+  "metadata": {
+    "title": "Pending Upload",
+    "description": "Upload pending YouTube authentication"
+  },
+  "created_at": "2025-10-26T02:07:03.739354",
+  "status": "pending_yt_auth"
+}

@@ -1,0 +1,67 @@
+{
+  "project_name": "sample_public_domain_story",
+  "generated_at": "2025-10-19T17:36:15.746929+00:00",
+  "mode": "commentary",
+  "source_hash": "28f1671299d749b74c43aa1ebbcb3594a804db03981933e65c0f233a891f745e",
+  "stats": {
+    "commentary_inserted": 2,
+    "cadence": 2,
+    "min_words": 120
+  },
+  "panels": [
+    {
+      "panel_id": "0001_00",
+      "panel_path": "data/panels/panel_0001_00.png",
+      "order": 1,
+      "speaker": "Narrator",
+      "text": "",
+      "text_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "narration"
+    },
+    {
+      "panel_id": "0001_01",
+      "panel_path": "data/panels/panel_0001_01.png",
+      "order": 2,
+      "speaker": "Narrator",
+      "text": "",
+      "text_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "narration"
+    },
+    {
+      "panel_id": "0001_01_commentary_01",
+      "panel_path": "data/panels/panel_0001_01.png",
+      "order": 2.01,
+      "speaker": "Commentary",
+      "type": "commentary",
+      "text": "Commentary #1 centres on panel 0001_01, unpacking how the layout, lighting, and pacing reinforce the narrative beat without repeating dialogue verbatim. I analyse framing choices, emotional subtext, and designer intent so the audience receives transformative insight rather than a recap. This reflection emphasises creator craft, explores cultural context, and keeps the motion-comic experience firmly within fair-use commentary. I highlight panel 0001_01 composition and storytelling rhythm to offer original analysis. I highlight panel 0001_01 composition and storytelling rhythm to offer original analysis. I highlight panel 0001_01 composition and storytelling rhythm to offer original analysis. I highlight panel 0001_01 composition and storytelling rhythm to offer original analysis. I highlight panel 0001_01 composition and storytelling rhythm to offer original analysis. I highlight panel 0001_01 composition and storytelling rhythm to offer original analysis.",
+      "text_hash": "2bd631721a426b39b5537074f6befe42a34d4ff5616277664302052357441ff0"
+    },
+    {
+      "panel_id": "0002_00",
+      "panel_path": "data/panels/panel_0002_00.png",
+      "order": 3,
+      "speaker": "Narrator",
+      "text": "",
+      "text_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "narration"
+    },
+    {
+      "panel_id": "0002_01",
+      "panel_path": "data/panels/panel_0002_01.png",
+      "order": 4,
+      "speaker": "Narrator",
+      "text": "",
+      "text_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "narration"
+    },
+    {
+      "panel_id": "0002_01_commentary_02",
+      "panel_path": "data/panels/panel_0002_01.png",
+      "order": 4.02,
+      "speaker": "Commentary",
+      "type": "commentary",
+      "text": "Commentary #2 centres on panel 0002_01, unpacking how the layout, lighting, and pacing reinforce the narrative beat without repeating dialogue verbatim. I analyse framing choices, emotional subtext, and designer intent so the audience receives transformative insight rather than a recap. This reflection emphasises creator craft, explores cultural context, and keeps the motion-comic experience firmly within fair-use commentary. I highlight panel 0002_01 composition and storytelling rhythm to offer original analysis. I highlight panel 0002_01 composition and storytelling rhythm to offer original analysis. I highlight panel 0002_01 composition and storytelling rhythm to offer original analysis. I highlight panel 0002_01 composition and storytelling rhythm to offer original analysis. I highlight panel 0002_01 composition and storytelling rhythm to offer original analysis. I highlight panel 0002_01 composition and storytelling rhythm to offer original analysis.",
+      "text_hash": "208047eacffee162904decd0ca088d5ffdba6c7acdbfd49c73852bfe786e85e6"
+    }
+  ]
+}

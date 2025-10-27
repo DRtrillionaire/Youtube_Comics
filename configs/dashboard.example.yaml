@@ -1,0 +1,10 @@
+# Sample defaults for dashboard submissions
+project_name: sample_public_domain_story
+mode: commentary
+commentary:
+  cadence: 2
+  min_words: 120
+voices:
+  narrator: placeholder_voice_id
+  commentary: placeholder_voice_id
+start_date: 2025-01-06

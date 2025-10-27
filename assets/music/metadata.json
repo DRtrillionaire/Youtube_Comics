@@ -1,0 +1,20 @@
+{
+  "tracks": {
+    "heroic": {
+      "path": "/Users/sulimanbabakarkhail/Desktop/Youtube_comics/assets/music/heroic.m4a",
+      "mood": "heroic"
+    },
+    "tense": {
+      "path": "/Users/sulimanbabakarkhail/Desktop/Youtube_comics/assets/music/tense.m4a",
+      "mood": "tense"
+    },
+    "mystery": {
+      "path": "/Users/sulimanbabakarkhail/Desktop/Youtube_comics/assets/music/mystery.m4a",
+      "mood": "mystery"
+    },
+    "calm": {
+      "path": "/Users/sulimanbabakarkhail/Desktop/Youtube_comics/assets/music/calm.m4a",
+      "mood": "calm"
+    }
+  }
+}

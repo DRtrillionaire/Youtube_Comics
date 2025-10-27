@@ -1,0 +1,348 @@
+2025-10-25 18:57:17.292 | INFO     | __main__:run_full_automation:145 - 🤖 Starting FULL WEEKLY AUTOMATION for: Final Crisis
+2025-10-25 18:57:17.292 | INFO     | __main__:generate_week_plan:58 - 📅 Generating week plan for: Final Crisis
+2025-10-25 18:57:17.292 | INFO     | __main__:run_script:42 - Running: python /Users/sulimanbabakarkhail/Desktop/Youtube_comics/scripts/weekly_planner.py Final Crisis
+2025-10-25 18:57:17.361 | INFO     | __main__:run_script:51 - Output: 📅 WEEK PLAN CREATED!
+Plan saved to: /Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/plans/final_crisis_20251026.json
+
+
+# 📅 WEEK-AT-A-GLANCE: Final Crisis
+**Week Starting:** 2025-10-26 (America/Los_Angeles)
+**Channel:** Epic Motion Comics
+
+## 📱 DAILY SHORTS (7x)
+**Day 1 (Sunday 09:00):** Final Crisis Part 1
+  - Hook: _The God of Evil has returned_
+  - Beat: Darkseid's return threatens reality itself
+  - Target: 50s, 125 words
+
+**Day 2 (Monday 09:00):** Final Crisis Part 2
+  - Hook: _Free will itself is under attack_
+  - Beat: Heroes fall to the Anti-Life Equation
+  - Target: 50s, 125 words
+
+**Day 3 (Tuesday 09:00):** Final Crisis Part 3
+  - Hook: _Even Superman can't save us now_
+  - Beat: Superman confronts the dying New Gods
+  - Target: 50s, 125 words
+
+**Day 4 (Wednesday 09:00):** Final Crisis Part 4
+  - Hook: _Nothing will ever be the same_
+  - Beat: The Monitor's desperate last gambit
+  - Target: 50s, 125 words
+
+**Day 5 (Thursday 09:00):** Final Crisis Part 5
+  - Hook: _Batman's greatest sacrifice awaits_
+  - Beat: Batman's ultimate sacrifice revealed
+  - Target: 50s, 125 words
+
+**Day 6 (Friday 09:00):** Final Crisis Part 6
+  - Hook: _Nothing will ever be the same_
+  - Beat: The Miracle Machine's cosmic power
+  - Target: 50s, 125 words
+
+**Day 7 (Saturday 09:00):** Final Crisis Part 7
+  - Hook: _Nothing will ever be the same_
+  - Beat: Reality reborn through hope and will
+  - Target: 50s, 125 words
+
+## 🎬 MEDIUM VIDEOS
+**Tuesday 12:00:** Final Crisis Chapter 1: The Anti-Life Equation spreads across Earth
+  - Hook: _Free will itself is under attack_
+  - Chapter: Chapter 1: The Anti-Life Equation spreads across Earth
+  - Target: 6min, 900 words
+
+**Thursday 12:00:** Final Crisis Chapter 2: Heroes unite for the final battle
+  - Hook: _This is the end of everything_
+  - Chapter: Chapter 2: Heroes unite for the final battle
+  - Target: 6min, 900 words
+
+**Sunday 17:00:** Final Crisis Chapter 3: Superman's song saves the multiverse
+  - Hook: _Even Superman can't save us now_
+  - Chapter: Chapter 3: Superman's song saves the multiverse
+  - Target: 6min, 900 words
+
+## 🎭 LONG VIDEO
+**TOTAL CONTENT:** 10 videos
+**ESTIMATED PRODUCTION TIME:** 23 minutes of content
+
+
+2025-10-25 18:57:17.362 | SUCCESS  | __main__:generate_week_plan:71 - Week plan generated: /Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/plans/final_crisis_20251026.json
+2025-10-25 18:57:17.362 | INFO     | __main__:generate_scripts:78 - ✍️ Generating scripts for all content pieces
+2025-10-25 18:57:17.362 | INFO     | __main__:run_script:42 - Running: python /Users/sulimanbabakarkhail/Desktop/Youtube_comics/scripts/script_generator.py
+2025-10-25 18:57:17.419 | INFO     | __main__:run_script:51 - Output: ✅ Short script generated!
+Words: 106, Duration: 42.4s
+Script: /Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/scripts/test_short.json
+Captions: /Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/scripts/test_short.srt
+✅ Medium script generated!
+Words: 351, Duration: 150.4s
+
+2025-10-25 18:57:17.420 | SUCCESS  | __main__:generate_scripts:87 - Generated 0 scripts
+2025-10-25 18:57:17.420 | INFO     | __main__:create_videos:95 - 🎬 Creating videos for all content pieces
+2025-10-25 18:57:17.420 | INFO     | __main__:run_script:42 - Running: python /Users/sulimanbabakarkhail/Desktop/Youtube_comics/scripts/video_assembler.py
+2025-10-25 18:57:18.082 | INFO     | __main__:run_script:51 - Output: ✅ Video assembled successfully: /Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/outputs/weekly/short/final_crisis_short_01.mp4
+Resolution: 1080x1920
+Duration: 5.0s
+Size: 107KB
+
+2025-10-25 18:57:18.082 | SUCCESS  | __main__:create_videos:103 - Created 1 videos
+2025-10-25 18:57:18.082 | INFO     | __main__:schedule_uploads:110 - 📺 Scheduling YouTube uploads
+2025-10-25 18:57:18.082 | INFO     | __main__:run_script:42 - Running: python /Users/sulimanbabakarkhail/Desktop/Youtube_comics/scripts/youtube_scheduler.py
+2025-10-25 18:57:18.321 | INFO     | __main__:run_script:51 - Output: 📺 YOUTUBE SCHEDULING COMPLETE!
+
+# 📺 WEEKLY UPLOAD EVIDENCE: Final Crisis
+
+**Week Starting:** 2025-10-26
+**Total Videos:** 10
+**Status:** PENDING
+**CSV Report:** /Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/publish/final_crisis_20251026.csv
+
+## 📊 UPLOAD RESULTS
+
+| Type | Title | Duration | ScheduledAt | videoId | URL | Status |
+|------|-------|----------|-------------|---------|-----|--------|
+| short | Final Crisis Part 1... | 50s | 2025-10-26T09:00 | PENDING | PENDING YT AUTH | PENDING |
+| short | Final Crisis Part 2... | 50s | 2025-10-27T09:00 | PENDING | PENDING YT AUTH | PENDING |
+| short | Final Crisis Part 3... | 50s | 2025-10-28T09:00 | PENDING | PENDING YT AUTH | PENDING |
+| short | Final Crisis Part 4... | 50s | 2025-10-29T09:00 | PENDING | PENDING YT AUTH | PENDING |
+| short | Final Crisis Part 5... | 50s | 2025-10-30T09:00 | PENDING | PENDING YT AUTH | PENDING |
+| short | Final Crisis Part 6... | 50s | 2025-10-31T09:00 | PENDING | PENDING YT AUTH | PENDING |
+| short | Final Crisis Part 7... | 50s | 2025-11-01T09:00 | PENDING | PENDING YT AUTH | PENDING |
+| medium | Final Crisis Chapter... | 360s | 2025-10-28T12:00 | PENDING | PENDING YT AUTH | PENDING |
+| medium | Final Crisis Chapter... | 360s | 2025-10-30T12:00 | PENDING | PENDING YT AUTH | PENDING |
+| medium | Final Crisis Chapter... | 360s | 2025-10-26T17:00 | PENDING | PENDING YT AUTH | PENDING |
+
+2025-10-25 18:57:18.323 | SUCCESS  | __main__:schedule_uploads:131 - Upload scheduling complete: 0 uploaded, 10 pending
+2025-10-25 18:57:18.323 | SUCCESS  | __main__:run_full_automation:190 - 🎉 WEEKLY AUTOMATION COMPLETE!
+2025-10-25 18:57:18.323 | SUCCESS  | __main__:run_full_automation:191 - 📊 Summary: {'story': 'Final Crisis', 'status': 'COMPLETED', 'duration': '0:00:01.030703', 'plan_file': '/Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/plans/final_crisis_20251026.json', 'total_videos_planned': 10, 'scripts_generated': 0, 'videos_created': 1, 'uploads_scheduled': 10, 'uploads_pending': 10, 'csv_report': '/Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/publish/final_crisis_20251026.csv', 'completed_at': '2025-10-25T18:57:18.323304'}
+2025-10-25 19:03:49.627 | INFO     | __main__:run_full_automation:145 - 🤖 Starting FULL WEEKLY AUTOMATION for: Watchmen
+2025-10-25 19:03:49.628 | INFO     | __main__:generate_week_plan:58 - 📅 Generating week plan for: Watchmen
+2025-10-25 19:03:49.628 | INFO     | __main__:run_script:42 - Running: python /Users/sulimanbabakarkhail/Desktop/Youtube_comics/scripts/weekly_planner.py Watchmen
+2025-10-25 19:03:49.700 | INFO     | __main__:run_script:51 - Output: 📅 WEEK PLAN CREATED!
+Plan saved to: /Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/plans/final_crisis_20251026.json
+
+
+# 📅 WEEK-AT-A-GLANCE: Final Crisis
+**Week Starting:** 2025-10-26 (America/Los_Angeles)
+**Channel:** Epic Motion Comics
+
+## 📱 DAILY SHORTS (7x)
+**Day 1 (Sunday 09:00):** Final Crisis Part 1
+  - Hook: _The God of Evil has returned_
+  - Beat: Darkseid's return threatens reality itself
+  - Target: 50s, 125 words
+
+**Day 2 (Monday 09:00):** Final Crisis Part 2
+  - Hook: _Free will itself is under attack_
+  - Beat: Heroes fall to the Anti-Life Equation
+  - Target: 50s, 125 words
+
+**Day 3 (Tuesday 09:00):** Final Crisis Part 3
+  - Hook: _Even Superman can't save us now_
+  - Beat: Superman confronts the dying New Gods
+  - Target: 50s, 125 words
+
+**Day 4 (Wednesday 09:00):** Final Crisis Part 4
+  - Hook: _Nothing will ever be the same_
+  - Beat: The Monitor's desperate last gambit
+  - Target: 50s, 125 words
+
+**Day 5 (Thursday 09:00):** Final Crisis Part 5
+  - Hook: _Batman's greatest sacrifice awaits_
+  - Beat: Batman's ultimate sacrifice revealed
+  - Target: 50s, 125 words
+
+**Day 6 (Friday 09:00):** Final Crisis Part 6
+  - Hook: _Nothing will ever be the same_
+  - Beat: The Miracle Machine's cosmic power
+  - Target: 50s, 125 words
+
+**Day 7 (Saturday 09:00):** Final Crisis Part 7
+  - Hook: _Nothing will ever be the same_
+  - Beat: Reality reborn through hope and will
+  - Target: 50s, 125 words
+
+## 🎬 MEDIUM VIDEOS
+**Tuesday 12:00:** Final Crisis Chapter 1: The Anti-Life Equation spreads across Earth
+  - Hook: _Free will itself is under attack_
+  - Chapter: Chapter 1: The Anti-Life Equation spreads across Earth
+  - Target: 6min, 900 words
+
+**Thursday 12:00:** Final Crisis Chapter 2: Heroes unite for the final battle
+  - Hook: _This is the end of everything_
+  - Chapter: Chapter 2: Heroes unite for the final battle
+  - Target: 6min, 900 words
+
+**Sunday 17:00:** Final Crisis Chapter 3: Superman's song saves the multiverse
+  - Hook: _Even Superman can't save us now_
+  - Chapter: Chapter 3: Superman's song saves the multiverse
+  - Target: 6min, 900 words
+
+## 🎭 LONG VIDEO
+**TOTAL CONTENT:** 10 videos
+**ESTIMATED PRODUCTION TIME:** 23 minutes of content
+
+
+2025-10-25 19:03:49.700 | SUCCESS  | __main__:generate_week_plan:71 - Week plan generated: /Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/plans/final_crisis_20251026.json
+2025-10-25 19:03:49.700 | INFO     | __main__:generate_scripts:78 - ✍️ Generating scripts for all content pieces
+2025-10-25 19:03:49.700 | INFO     | __main__:run_script:42 - Running: python /Users/sulimanbabakarkhail/Desktop/Youtube_comics/scripts/script_generator.py
+2025-10-25 19:03:49.756 | INFO     | __main__:run_script:51 - Output: ✅ Short script generated!
+Words: 106, Duration: 42.4s
+Script: /Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/scripts/test_short.json
+Captions: /Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/scripts/test_short.srt
+✅ Medium script generated!
+Words: 351, Duration: 150.4s
+
+2025-10-25 19:03:49.756 | SUCCESS  | __main__:generate_scripts:87 - Generated 0 scripts
+2025-10-25 19:03:49.756 | INFO     | __main__:create_videos:95 - 🎬 Creating videos for all content pieces
+2025-10-25 19:03:49.756 | INFO     | __main__:run_script:42 - Running: python /Users/sulimanbabakarkhail/Desktop/Youtube_comics/scripts/video_assembler.py
+2025-10-25 19:03:50.420 | INFO     | __main__:run_script:51 - Output: ✅ Video assembled successfully: /Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/outputs/weekly/short/final_crisis_short_01.mp4
+Resolution: 1080x1920
+Duration: 5.0s
+Size: 107KB
+
+2025-10-25 19:03:50.421 | SUCCESS  | __main__:create_videos:103 - Created 1 videos
+2025-10-25 19:03:50.421 | INFO     | __main__:schedule_uploads:110 - 📺 Scheduling YouTube uploads
+2025-10-25 19:03:50.421 | INFO     | __main__:run_script:42 - Running: python /Users/sulimanbabakarkhail/Desktop/Youtube_comics/scripts/youtube_scheduler.py
+2025-10-25 19:03:50.662 | INFO     | __main__:run_script:51 - Output: 📺 YOUTUBE SCHEDULING COMPLETE!
+
+# 📺 WEEKLY UPLOAD EVIDENCE: Final Crisis
+
+**Week Starting:** 2025-10-26
+**Total Videos:** 10
+**Status:** PENDING
+**CSV Report:** /Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/publish/final_crisis_20251026.csv
+
+## 📊 UPLOAD RESULTS
+
+| Type | Title | Duration | ScheduledAt | videoId | URL | Status |
+|------|-------|----------|-------------|---------|-----|--------|
+| short | Final Crisis Part 1... | 50s | 2025-10-26T09:00 | PENDING | PENDING YT AUTH | PENDING |
+| short | Final Crisis Part 2... | 50s | 2025-10-27T09:00 | PENDING | PENDING YT AUTH | PENDING |
+| short | Final Crisis Part 3... | 50s | 2025-10-28T09:00 | PENDING | PENDING YT AUTH | PENDING |
+| short | Final Crisis Part 4... | 50s | 2025-10-29T09:00 | PENDING | PENDING YT AUTH | PENDING |
+| short | Final Crisis Part 5... | 50s | 2025-10-30T09:00 | PENDING | PENDING YT AUTH | PENDING |
+| short | Final Crisis Part 6... | 50s | 2025-10-31T09:00 | PENDING | PENDING YT AUTH | PENDING |
+| short | Final Crisis Part 7... | 50s | 2025-11-01T09:00 | PENDING | PENDING YT AUTH | PENDING |
+| medium | Final Crisis Chapter... | 360s | 2025-10-28T12:00 | PENDING | PENDING YT AUTH | PENDING |
+| medium | Final Crisis Chapter... | 360s | 2025-10-30T12:00 | PENDING | PENDING YT AUTH | PENDING |
+| medium | Final Crisis Chapter... | 360s | 2025-10-26T17:00 | PENDING | PENDING YT AUTH | PENDING |
+
+2025-10-25 19:03:50.664 | SUCCESS  | __main__:schedule_uploads:131 - Upload scheduling complete: 0 uploaded, 10 pending
+2025-10-25 19:03:50.664 | SUCCESS  | __main__:run_full_automation:190 - 🎉 WEEKLY AUTOMATION COMPLETE!
+2025-10-25 19:03:50.664 | SUCCESS  | __main__:run_full_automation:191 - 📊 Summary: {'story': 'Watchmen', 'status': 'COMPLETED', 'duration': '0:00:01.035864', 'plan_file': '/Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/plans/final_crisis_20251026.json', 'total_videos_planned': 10, 'scripts_generated': 0, 'videos_created': 1, 'uploads_scheduled': 10, 'uploads_pending': 10, 'csv_report': '/Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/publish/final_crisis_20251026.csv', 'completed_at': '2025-10-25T19:03:50.664214'}
+2025-10-25 19:08:35.155 | INFO     | __main__:run_full_automation:145 - 🤖 Starting FULL WEEKLY AUTOMATION for: Final Crisis
+2025-10-25 19:08:35.155 | INFO     | __main__:generate_week_plan:58 - 📅 Generating week plan for: Final Crisis
+2025-10-25 19:08:35.155 | INFO     | __main__:run_script:42 - Running: python /Users/sulimanbabakarkhail/Desktop/Youtube_comics/scripts/weekly_planner.py Final Crisis
+2025-10-25 19:08:35.227 | INFO     | __main__:run_script:51 - Output: 📅 WEEK PLAN CREATED!
+Plan saved to: /Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/plans/final_crisis_20251026.json
+
+
+# 📅 WEEK-AT-A-GLANCE: Final Crisis
+**Week Starting:** 2025-10-26 (America/Los_Angeles)
+**Channel:** Epic Motion Comics
+
+## 📱 DAILY SHORTS (7x)
+**Day 1 (Sunday 09:00):** Final Crisis Part 1
+  - Hook: _The God of Evil has returned_
+  - Beat: Darkseid's return threatens reality itself
+  - Target: 50s, 125 words
+
+**Day 2 (Monday 09:00):** Final Crisis Part 2
+  - Hook: _Free will itself is under attack_
+  - Beat: Heroes fall to the Anti-Life Equation
+  - Target: 50s, 125 words
+
+**Day 3 (Tuesday 09:00):** Final Crisis Part 3
+  - Hook: _Even Superman can't save us now_
+  - Beat: Superman confronts the dying New Gods
+  - Target: 50s, 125 words
+
+**Day 4 (Wednesday 09:00):** Final Crisis Part 4
+  - Hook: _Nothing will ever be the same_
+  - Beat: The Monitor's desperate last gambit
+  - Target: 50s, 125 words
+
+**Day 5 (Thursday 09:00):** Final Crisis Part 5
+  - Hook: _Batman's greatest sacrifice awaits_
+  - Beat: Batman's ultimate sacrifice revealed
+  - Target: 50s, 125 words
+
+**Day 6 (Friday 09:00):** Final Crisis Part 6
+  - Hook: _Nothing will ever be the same_
+  - Beat: The Miracle Machine's cosmic power
+  - Target: 50s, 125 words
+
+**Day 7 (Saturday 09:00):** Final Crisis Part 7
+  - Hook: _Nothing will ever be the same_
+  - Beat: Reality reborn through hope and will
+  - Target: 50s, 125 words
+
+## 🎬 MEDIUM VIDEOS
+**Tuesday 12:00:** Final Crisis Chapter 1: The Anti-Life Equation spreads across Earth
+  - Hook: _Free will itself is under attack_
+  - Chapter: Chapter 1: The Anti-Life Equation spreads across Earth
+  - Target: 6min, 900 words
+
+**Thursday 12:00:** Final Crisis Chapter 2: Heroes unite for the final battle
+  - Hook: _This is the end of everything_
+  - Chapter: Chapter 2: Heroes unite for the final battle
+  - Target: 6min, 900 words
+
+**Sunday 17:00:** Final Crisis Chapter 3: Superman's song saves the multiverse
+  - Hook: _Even Superman can't save us now_
+  - Chapter: Chapter 3: Superman's song saves the multiverse
+  - Target: 6min, 900 words
+
+## 🎭 LONG VIDEO
+**TOTAL CONTENT:** 10 videos
+**ESTIMATED PRODUCTION TIME:** 23 minutes of content
+
+
+2025-10-25 19:08:35.228 | SUCCESS  | __main__:generate_week_plan:71 - Week plan generated: /Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/plans/final_crisis_20251026.json
+2025-10-25 19:08:35.228 | INFO     | __main__:generate_scripts:78 - ✍️ Generating scripts for all content pieces
+2025-10-25 19:08:35.228 | INFO     | __main__:run_script:42 - Running: python /Users/sulimanbabakarkhail/Desktop/Youtube_comics/scripts/script_generator.py
+2025-10-25 19:08:35.285 | INFO     | __main__:run_script:51 - Output: ✅ Short script generated!
+Words: 106, Duration: 42.4s
+Script: /Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/scripts/test_short.json
+Captions: /Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/scripts/test_short.srt
+✅ Medium script generated!
+Words: 351, Duration: 150.4s
+
+2025-10-25 19:08:35.285 | SUCCESS  | __main__:generate_scripts:87 - Generated 0 scripts
+2025-10-25 19:08:35.285 | INFO     | __main__:create_videos:95 - 🎬 Creating videos for all content pieces
+2025-10-25 19:08:35.286 | INFO     | __main__:run_script:42 - Running: python /Users/sulimanbabakarkhail/Desktop/Youtube_comics/scripts/video_assembler.py
+2025-10-25 19:08:35.980 | INFO     | __main__:run_script:51 - Output: ✅ Video assembled successfully: /Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/outputs/weekly/short/final_crisis_short_01.mp4
+Resolution: 1080x1920
+Duration: 5.0s
+Size: 107KB
+
+2025-10-25 19:08:35.981 | SUCCESS  | __main__:create_videos:103 - Created 1 videos
+2025-10-25 19:08:35.981 | INFO     | __main__:schedule_uploads:110 - 📺 Scheduling YouTube uploads
+2025-10-25 19:08:35.981 | INFO     | __main__:run_script:42 - Running: python /Users/sulimanbabakarkhail/Desktop/Youtube_comics/scripts/youtube_scheduler.py
+2025-10-25 19:08:36.212 | INFO     | __main__:run_script:51 - Output: 📺 YOUTUBE SCHEDULING COMPLETE!
+
+# 📺 WEEKLY UPLOAD EVIDENCE: Final Crisis
+
+**Week Starting:** 2025-10-26
+**Total Videos:** 10
+**Status:** PENDING
+**CSV Report:** /Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/publish/final_crisis_20251026.csv
+
+## 📊 UPLOAD RESULTS
+
+| Type | Title | Duration | ScheduledAt | videoId | URL | Status |
+|------|-------|----------|-------------|---------|-----|--------|
+| short | Final Crisis Part 1... | 50s | 2025-10-26T09:00 | PENDING | PENDING YT AUTH | PENDING |
+| short | Final Crisis Part 2... | 50s | 2025-10-27T09:00 | PENDING | PENDING YT AUTH | PENDING |
+| short | Final Crisis Part 3... | 50s | 2025-10-28T09:00 | PENDING | PENDING YT AUTH | PENDING |
+| short | Final Crisis Part 4... | 50s | 2025-10-29T09:00 | PENDING | PENDING YT AUTH | PENDING |
+| short | Final Crisis Part 5... | 50s | 2025-10-30T09:00 | PENDING | PENDING YT AUTH | PENDING |
+| short | Final Crisis Part 6... | 50s | 2025-10-31T09:00 | PENDING | PENDING YT AUTH | PENDING |
+| short | Final Crisis Part 7... | 50s | 2025-11-01T09:00 | PENDING | PENDING YT AUTH | PENDING |
+| medium | Final Crisis Chapter... | 360s | 2025-10-28T12:00 | PENDING | PENDING YT AUTH | PENDING |
+| medium | Final Crisis Chapter... | 360s | 2025-10-30T12:00 | PENDING | PENDING YT AUTH | PENDING |
+| medium | Final Crisis Chapter... | 360s | 2025-10-26T17:00 | PENDING | PENDING YT AUTH | PENDING |
+
+2025-10-25 19:08:36.213 | SUCCESS  | __main__:schedule_uploads:131 - Upload scheduling complete: 0 uploaded, 10 pending
+2025-10-25 19:08:36.213 | SUCCESS  | __main__:run_full_automation:190 - 🎉 WEEKLY AUTOMATION COMPLETE!
+2025-10-25 19:08:36.213 | SUCCESS  | __main__:run_full_automation:191 - 📊 Summary: {'story': 'Final Crisis', 'status': 'COMPLETED', 'duration': '0:00:01.058094', 'plan_file': '/Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/plans/final_crisis_20251026.json', 'total_videos_planned': 10, 'scripts_generated': 0, 'videos_created': 1, 'uploads_scheduled': 10, 'uploads_pending': 10, 'csv_report': '/Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/publish/final_crisis_20251026.csv', 'completed_at': '2025-10-25T19:08:36.213526'}

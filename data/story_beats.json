@@ -1,0 +1,92 @@
+{
+  "project_name": "batman_test_story",
+  "generated_at": "2025-10-26T00:32:42.262850+00:00",
+  "narrative_structure": {
+    "total_duration": 51.0,
+    "act_1_duration": 10.0,
+    "act_2_duration": 38.0,
+    "act_3_duration": 3.0
+  },
+  "stats": {
+    "total_beats": 6,
+    "hooks": 2,
+    "escalations": 1,
+    "climaxes": 2,
+    "resolutions": 1,
+    "avg_energy": 7.166666666666667
+  },
+  "beats": [
+    {
+      "panel_id": "panel_001",
+      "panel_path": "data/panels/panel_001.jpg",
+      "original_text": "In the shadows of Gotham City, Batman perches atop a gargoyle, watching the streets below.",
+      "rewritten_text": "In a world of heroes and villains... In the shadows of Gotham City, Batman perches atop a gargoyle, watching the streets below.",
+      "beat_type": "hook",
+      "act": 1,
+      "start_time": 0.0,
+      "duration": 4.29,
+      "energy_level": 6,
+      "text_hash": "e9f58897f0a5985e31da28ce2b8d317e020f3aec3cb3f9ad43f553730f6b692b"
+    },
+    {
+      "panel_id": "panel_002",
+      "panel_path": "data/panels/panel_002.jpg",
+      "original_text": "Suddenly, a blood-curdling scream pierces the night air from the alley below.",
+      "rewritten_text": "Suddenly, a blood-curdling scream pierces the night air from the alley below.",
+      "beat_type": "hook",
+      "act": 1,
+      "start_time": 4.29,
+      "duration": 5.71,
+      "energy_level": 8,
+      "text_hash": "dd2cebdd4842ff162f3e86df4487754956b701f9d30df269d7141d83a151f129"
+    },
+    {
+      "panel_id": "panel_003",
+      "panel_path": "data/panels/panel_003.jpg",
+      "original_text": "The Dark Knight swoops down, cape billowing as he descends toward the danger.",
+      "rewritten_text": "The tension builds as the dark knight swoops down, cape billowing as he descends toward the danger.",
+      "beat_type": "climax",
+      "act": 2,
+      "start_time": 10.0,
+      "duration": 14.25,
+      "energy_level": 9,
+      "text_hash": "232f30a11689f515cd5b4e573cf67fbb0f76da73c66535ff36a8b18284efe7d6"
+    },
+    {
+      "panel_id": "panel_004",
+      "panel_path": "data/panels/panel_004.jpg",
+      "original_text": "A fierce battle erupts as Batman confronts the Joker and his henchmen in the narrow alley.",
+      "rewritten_text": "The tension builds as a fierce battle erupts as batman confronts the joker and his henchmen in the narrow alley.",
+      "beat_type": "climax",
+      "act": 2,
+      "start_time": 24.25,
+      "duration": 14.25,
+      "energy_level": 9,
+      "text_hash": "87ebd465d41318ebd2c54a298e8c88804003e2d8bf0ad68f44c5daa7dfe68aa7"
+    },
+    {
+      "panel_id": "panel_005",
+      "panel_path": "data/panels/panel_005.jpg",
+      "original_text": "With precise martial arts and clever gadgets, Batman systematically defeats his enemies.",
+      "rewritten_text": "The tension builds as with precise martial arts and clever gadgets, batman systematically defeats his enemies.",
+      "beat_type": "escalation",
+      "act": 2,
+      "start_time": 38.5,
+      "duration": 9.5,
+      "energy_level": 6,
+      "text_hash": "76c77bae847f297308cd5d6ec4b7b84608703893a69508cfaca675d0fa248b06"
+    },
+    {
+      "panel_id": "panel_006",
+      "panel_path": "data/panels/panel_006.jpg",
+      "original_text": "As dawn breaks over Gotham, justice prevails once again. The city sleeps safely.",
+      "rewritten_text": "As dawn breaks over Gotham, justice prevails once again. The city sleeps safely. Subscribe for more epic adventures!",
+      "beat_type": "resolution",
+      "act": 3,
+      "start_time": 48.0,
+      "duration": 3.0,
+      "energy_level": 5,
+      "text_hash": "f6914d24b39c5525b69aeeebafa9b091dd661102cea3a9a4b41ebccdfc665fda"
+    }
+  ]
+}

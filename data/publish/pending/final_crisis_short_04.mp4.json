@@ -1,0 +1,21 @@
+{
+  "content_piece": {
+    "type": "short",
+    "title": "Final Crisis Part 4",
+    "duration_target": 50,
+    "word_count_target": 125,
+    "beat_summary": "The Monitor's desperate last gambit",
+    "hook": "Nothing will ever be the same",
+    "cliffhanger": "Part 2 drops tomorrow!",
+    "scheduled_datetime": "2025-10-29T09:00:00",
+    "filename": "final_crisis_short_04.mp4",
+    "status": "planned"
+  },
+  "video_file": "/Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/outputs/Final_Crisis/short/final.mp4",
+  "metadata": {
+    "title": "Pending Upload",
+    "description": "Upload pending YouTube authentication"
+  },
+  "created_at": "2025-10-26T02:07:03.419472",
+  "status": "pending_yt_auth"
+}

@@ -1,0 +1,51 @@
+{
+  "total_parts": 4,
+  "episodes_per_week": 2,
+  "total_duration_weeks": 8,
+  "scheduling": {
+    "episodes_per_week": 2,
+    "total_duration_weeks": 8,
+    "start_date": "2024-02-01",
+    "timezone": "America/New_York"
+  },
+  "parts": [
+    {
+      "part_id": "jl_origin_part_1",
+      "title": "The Beginning - Formation",
+      "source_issue": "JLA: Year One #1",
+      "duration_minutes": 18,
+      "scenes": 12,
+      "description": "The origin story begins as individual heroes come together for the first time."
+    },
+    {
+      "part_id": "jl_origin_part_2", 
+      "title": "First Mission - Unity",
+      "source_issue": "JLA: Year One #2",
+      "duration_minutes": 16,
+      "scenes": 10,
+      "description": "The newly formed team faces their first major threat together."
+    },
+    {
+      "part_id": "jl_origin_part_3",
+      "title": "Growing Pains - Teamwork",
+      "source_issue": "JLA: Year One #3", 
+      "duration_minutes": 17,
+      "scenes": 11,
+      "description": "Learning to work as a team while facing internal conflicts."
+    },
+    {
+      "part_id": "jl_origin_part_4",
+      "title": "Unity - True Heroes",
+      "source_issue": "JLA: Year One #4",
+      "duration_minutes": 19,
+      "scenes": 13,
+      "description": "The Justice League fully comes together and establishes their legacy."
+    }
+  ],
+  "metadata": {
+    "total_estimated_duration": 70,
+    "average_scenes_per_part": 11.5,
+    "content_rating": "PG",
+    "themes": ["teamwork", "heroism", "responsibility", "unity"]
+  }
+}

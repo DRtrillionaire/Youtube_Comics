@@ -1,0 +1,182 @@
+# YouTube Integration Configuration
+# Motion Comic Studio - Professional Edition
+
+# YouTube API Settings
+youtube:
+  # OAuth2 Configuration
+  oauth2:
+    client_secrets_file: "configs/youtube_secrets.json"
+    credentials_file: "configs/youtube_credentials.pickle"
+    scopes:
+      - "https://www.googleapis.com/auth/youtube.upload"
+  
+  # Upload Settings
+  upload:
+    default_privacy: "public"  # public, private, unlisted
+    default_category: "24"     # Entertainment category
+    max_retries: 3
+    chunk_size: 262144        # 256KB chunks for upload
+    
+  # Video Metadata Optimization
+  metadata:
+    title_max_length: 100
+    description_max_length: 5000
+    tags_max_count: 15
+    
+    # SEO Templates
+    title_templates:
+      - "🎬 EPIC ANIMATED {title} - Motion Comic"
+      - "⚡ SUPER POWERED {title} - Motion Comic"  
+      - "🔥 ACTION PACKED {title} - Motion Comic"
+      - "✨ CINEMATIC {title} - Motion Comic"
+    
+    description_template: |
+      🎬 {title} - Professional Motion Comic Animation
+
+      Experience this epic story brought to life with:
+      ✨ Cinematic visual effects and Ken Burns camera movement
+      🎭 Professional AI narration with perfect story timing
+      🎨 Enhanced colors and dynamic text overlays
+      🎵 Immersive background music and sound design
+
+      📊 STORY STRUCTURE:
+      • Total Duration: {duration} seconds
+      • 3-Act Structure optimized for viewer retention
+      • Energy Level: {energy}/10
+      • Professional story beats and pacing
+
+      🎯 CREATED WITH MOTION COMIC STUDIO
+      Advanced AI-powered comic-to-video transformation featuring:
+      • Automated story analysis and 3-act structure
+      • Cinematic visual effects and color enhancement  
+      • Professional voice synthesis with story timing
+      • Optimized for maximum viewer engagement
+
+      #MotionComic #Animation #Comics #StoryTelling #AIGenerated #Cinematic #Entertainment #VideoContent
+
+      🔔 Subscribe for more epic motion comics!
+      👍 Like if you enjoyed this story!
+      💬 Comment your favorite moment!
+
+      Created: {date}
+      Motion Comic Studio v2.0 - Professional Edition
+    
+    trending_tags:
+      base:
+        - "motion comic"
+        - "animated comic"
+        - "comic animation"
+        - "storytelling"
+        - "cinematic"
+        - "AI generated"
+        - "video comic"
+        - "entertainment"
+        - "visual storytelling"
+        - "animated story"
+      
+      energy_high: # For energy > 7
+        - "action"
+        - "intense"
+        - "thrilling"
+        - "epic"
+        - "explosive"
+      
+      energy_medium: # For energy 4-7
+        - "adventure"
+        - "engaging"
+        - "dramatic"
+        - "compelling"
+        - "suspenseful"
+      
+      energy_low: # For energy < 4
+        - "story"
+        - "narrative"
+        - "character"
+        - "emotional"
+        - "thoughtful"
+
+  # Thumbnail Generation
+  thumbnails:
+    width: 1280
+    height: 720
+    quality: 95
+    format: "JPEG"
+    
+    # Design Settings
+    background:
+      gradient_start: [20, 25, 35]    # RGB dark blue
+      gradient_end: [45, 60, 90]      # RGB lighter blue
+    
+    text:
+      title_font_size: 72
+      subtitle_font_size: 48
+      meta_font_size: 32
+      title_color: [255, 255, 255]    # White
+      subtitle_color: [100, 255, 200] # Cyan
+      meta_color: [200, 200, 200]     # Light gray
+      outline_color: [0, 0, 0]        # Black outline
+      outline_width: 3
+    
+    decorations:
+      accent_color: [100, 255, 200]   # Cyan accents
+      energy_bars: true
+      corner_accents: true
+
+  # Analytics & Monitoring
+  analytics:
+    track_uploads: true
+    retention_analysis: true
+    performance_metrics:
+      - "view_count"
+      - "like_count" 
+      - "comment_count"
+      - "watch_time"
+      - "click_through_rate"
+    
+    # Notification Settings
+    notifications:
+      upload_success: true
+      upload_failure: true
+      milestone_views: [100, 1000, 10000, 100000]
+
+# Queue Management
+queue:
+  max_concurrent_uploads: 2
+  retry_delay_seconds: 60
+  cleanup_completed_jobs_days: 7
+  priority_levels:
+    urgent: 10
+    high: 7
+    normal: 5
+    low: 3
+    batch: 1
+
+# Security & Rate Limiting  
+security:
+  rate_limits:
+    uploads_per_hour: 10
+    uploads_per_day: 50
+  
+  file_validation:
+    max_file_size_gb: 2
+    allowed_formats: ["mp4", "mov", "avi"]
+    scan_for_malware: true
+  
+  oauth_security:
+    token_encryption: true
+    refresh_token_rotation: true
+    session_timeout_hours: 24
+
+# Development & Testing
+development:
+  mock_uploads: false
+  test_channel_id: null
+  debug_thumbnails: true
+  log_api_calls: true
+  
+# Production Settings
+production:
+  cdn_thumbnail_upload: true
+  database_job_storage: true
+  redis_queue: true
+  monitoring_webhook: null

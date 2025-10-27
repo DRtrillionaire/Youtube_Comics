@@ -1,0 +1,31 @@
+{
+  "title": "Script for Darkseid's return threatens re...",
+  "content_type": "short",
+  "total_words": 106,
+  "total_duration": 42.4,
+  "hook": "The God of Evil has returned",
+  "cliffhanger": "But that's just the beginning...",
+  "segments": [
+    {
+      "text": "The God of Evil has returned",
+      "start_time": 0.0,
+      "end_time": 2.4,
+      "word_count": 6,
+      "segment_type": "hook"
+    },
+    {
+      "text": "The New God of Evil has returned, and this time, reality itself hangs in the balance. Darkseid's Anti-Life Equation spreads like a virus across Earth, stripping away free will from heroes and civilians alike.\n\nWatch as Superman confronts an enemy that can't be punched into submission. This isn't just another villain - this is the concept of tyranny given form, the ultimate negation of hope.\n\nNotice how Morrison uses cosmic horror elements here. The very panels seem to decay as the Anti-Life Equation takes hold. This is commentary on authoritarian control through media and propaganda.",
+      "start_time": 2.4,
+      "end_time": 40.4,
+      "word_count": 95,
+      "segment_type": "main"
+    },
+    {
+      "text": "But that's just the beginning...",
+      "start_time": 40.4,
+      "end_time": 42.4,
+      "word_count": 5,
+      "segment_type": "cliffhanger"
+    }
+  ]
+}

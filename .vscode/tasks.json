@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Dev: API",
+      "type": "shell",
+      "command": "source .venv/bin/activate && uvicorn api.main:app --reload --port 8787",
+      "problemMatcher": []
+    },
+    {
+      "label": "Dev: Worker (RQ)",
+      "type": "shell",
+      "command": "source .venv/bin/activate && python -m services.jobs.worker",
+      "problemMatcher": [],
+      "detail": "Requires REDIS_URL"
+    },
+    {
+      "label": "Dev: Frontend",
+      "type": "shell",
+      "command": "cd frontend && npm install && npm run dev",
+      "problemMatcher": []
+    },
+    {
+      "label": "Dev: All (no Redis)",
+      "type": "compound",
+      "tasks": ["Dev: API", "Dev: Frontend"]
+    }
+  ]
+}

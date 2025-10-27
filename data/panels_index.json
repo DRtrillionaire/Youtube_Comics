@@ -1,0 +1,36 @@
+{
+  "project_name": "batman_comic_demo",
+  "generated_at": "2025-10-25T00:00:00Z",
+  "panels": [
+    {
+      "panel_id": "panel_001",
+      "panel_path": "data/panels/panel_001.jpg",
+      "sha256": "abc123"
+    },
+    {
+      "panel_id": "panel_002", 
+      "panel_path": "data/panels/panel_002.jpg",
+      "sha256": "def456"
+    },
+    {
+      "panel_id": "panel_003",
+      "panel_path": "data/panels/panel_003.jpg",
+      "sha256": "ghi789"
+    },
+    {
+      "panel_id": "panel_004",
+      "panel_path": "data/panels/panel_004.jpg",
+      "sha256": "jkl012"
+    },
+    {
+      "panel_id": "panel_005",
+      "panel_path": "data/panels/panel_005.jpg",
+      "sha256": "mno345"
+    },
+    {
+      "panel_id": "panel_006",
+      "panel_path": "data/panels/panel_006.jpg", 
+      "sha256": "pqr678"
+    }
+  ]
+}

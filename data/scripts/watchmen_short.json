@@ -1,0 +1,31 @@
+{
+  "title": "Script for Watchmen: key beats and visual...",
+  "content_type": "short",
+  "total_words": 116,
+  "total_duration": 46.4,
+  "hook": "Watchmen \u2014 the moment everything changes.",
+  "cliffhanger": "More in our next deep dive.",
+  "segments": [
+    {
+      "text": "Watchmen \u2014 the moment everything changes.",
+      "start_time": 0.0,
+      "end_time": 2.4,
+      "word_count": 6,
+      "segment_type": "hook"
+    },
+    {
+      "text": "Watchmen: key beats and visual storytelling analysis represents a crucial turning point in this cosmic epic. The stakes couldn't be higher as heroes face impossible odds.\n\nThis storyline pushes the boundaries of what superhero comics can achieve. Notice the layered symbolism and mythic resonance in every panel. Morrison isn't just telling a story - he's creating modern mythology.\n\nThe visual storytelling here demands analysis. Each panel choice, each color shift, contributes to the overwhelming sense of cosmic dread and ultimate hope. The artistic technique employed here showcases the medium's unique ability to visualize abstract concepts. This is pure sequential art storytelling at its finest.",
+      "start_time": 2.4,
+      "end_time": 44.0,
+      "word_count": 104,
+      "segment_type": "main"
+    },
+    {
+      "text": "More in our next deep dive.",
+      "start_time": 44.0,
+      "end_time": 46.4,
+      "word_count": 6,
+      "segment_type": "cliffhanger"
+    }
+  ]
+}

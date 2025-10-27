@@ -1,0 +1,21 @@
+{
+  "content_piece": {
+    "type": "medium",
+    "title": "Final Crisis Chapter 2: Heroes unite for the final battle",
+    "duration_target": 360,
+    "word_count_target": 900,
+    "beat_summary": "Chapter 2: Heroes unite for the final battle",
+    "hook": "This is the end of everything",
+    "cliffhanger": "The full analysis continues next time",
+    "scheduled_datetime": "2025-10-30T12:00:00",
+    "filename": "final_crisis_medium_02.mp4",
+    "status": "planned"
+  },
+  "video_file": "/Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/outputs/Final_Crisis/medium/final.mp4",
+  "metadata": {
+    "title": "Pending Upload",
+    "description": "Upload pending YouTube authentication"
+  },
+  "created_at": "2025-10-26T02:07:03.931270",
+  "status": "pending_yt_auth"
+}

@@ -1,0 +1,55 @@
+# Weekly Comic Video Automation - Core Dependencies
+# Placeholder dependency pins for the motion-comic studio pipeline.
+
+# TODO: curate and pin exact versions from official packages before implementation.
+
+# Web Framework & API
+pydantic>=1.10,<3
+fastapi>=0.104,<1
+pydantic-settings>=2.0,<3
+uvicorn[standard]>=0.24,<1
+aiofiles>=23.2,<24
+python-multipart>=0.0.9,<1
+loguru>=0.7,<1
+
+requests>=2.31,<3
+PyYAML>=6,<7
+pytest>=7.4,<8.0
+slowapi>=0.1.9
+
+moviepy>=1.0,<2
+imageio>=2.33,<3
+imageio-ffmpeg>=0.4,<0.5
+python-jose[cryptography]>=3.3,<4
+passlib[bcrypt]>=1.7,<2
+sqlalchemy>=2.0,<3
+redis>=5.0,<6
+
+google-api-python-client>=2.129,<3
+google-auth>=2.34,<3
+google-auth-oauthlib>=1.2,<2
+black>=24.8,<25
+isort>=5.12,<6
+
+flake8>=6.1,<7
+bandit>=1.7,<2
+dotenv-linter>=0.4,<0.5
+pip-audit>=2.9,<3
+
+# Development (optional)
+sqlmodel>=0.0.14,<1
+rq>=1.16,<2
+sse-starlette>=1.6,<2
+
+# New additions for core pipeline
+Pillow>=10.0,<11.0
+pyttsx3>=2.90,<3.0
+# edge-tts enables higher quality neural voices when available
+# Allow current installed major version 7.x
+edge-tts>=7.0,<8.0
+
+# Optional (PDF ingestion): requires local Poppler install
+pdf2image>=1.16,<2
+
+# File system watching for auto-ingest and monitoring
+watchdog>=4.0,<5

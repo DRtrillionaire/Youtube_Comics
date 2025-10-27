@@ -1,0 +1,41 @@
+{
+  "project_name": "sample_public_domain_story",
+  "generated_at": "2025-10-19T17:36:15.745590+00:00",
+  "stats": {
+    "lines": 4
+  },
+  "panels": [
+    {
+      "panel_id": "0001_00",
+      "panel_path": "data/panels/panel_0001_00.png",
+      "order": 1,
+      "speaker": "Narrator",
+      "text": "",
+      "text_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "panel_id": "0001_01",
+      "panel_path": "data/panels/panel_0001_01.png",
+      "order": 2,
+      "speaker": "Narrator",
+      "text": "",
+      "text_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "panel_id": "0002_00",
+      "panel_path": "data/panels/panel_0002_00.png",
+      "order": 3,
+      "speaker": "Narrator",
+      "text": "",
+      "text_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "panel_id": "0002_01",
+      "panel_path": "data/panels/panel_0002_01.png",
+      "order": 4,
+      "speaker": "Narrator",
+      "text": "",
+      "text_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

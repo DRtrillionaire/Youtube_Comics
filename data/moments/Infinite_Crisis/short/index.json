@@ -1,0 +1,223 @@
+{
+  "story": "Infinite Crisis",
+  "kind": "short",
+  "total_panels": 120,
+  "moments": [
+    {
+      "start": 21,
+      "end": 26,
+      "avg_score": 0.40838005486046425,
+      "mood": "calm",
+      "brightness": 0.4697654973447712,
+      "saturation": 0.31382825265522873,
+      "count": 5
+    },
+    {
+      "start": 15,
+      "end": 20,
+      "avg_score": 0.4030561281896656,
+      "mood": "calm",
+      "brightness": 0.5307017207924837,
+      "saturation": 0.29777528850081697,
+      "count": 5
+    },
+    {
+      "start": 21,
+      "end": 28,
+      "avg_score": 0.40071771228558734,
+      "mood": "calm",
+      "brightness": 0.4697654973447712,
+      "saturation": 0.31382825265522873,
+      "count": 7
+    },
+    {
+      "start": 12,
+      "end": 17,
+      "avg_score": 0.39882722721319014,
+      "mood": "calm",
+      "brightness": 0.5165179483251635,
+      "saturation": 0.35672870710784316,
+      "count": 5
+    },
+    {
+      "start": 12,
+      "end": 19,
+      "avg_score": 0.3986261120974715,
+      "mood": "calm",
+      "brightness": 0.5165179483251635,
+      "saturation": 0.35672870710784316,
+      "count": 7
+    },
+    {
+      "start": 19,
+      "end": 26,
+      "avg_score": 0.39690079827673347,
+      "mood": "mystery",
+      "brightness": 0.4281211703431373,
+      "saturation": 0.2719018075980392,
+      "count": 7
+    },
+    {
+      "start": 9,
+      "end": 14,
+      "avg_score": 0.39651618923020693,
+      "mood": "mystery",
+      "brightness": 0.4801295062295751,
+      "saturation": 0.25994210835375814,
+      "count": 5
+    },
+    {
+      "start": 16,
+      "end": 23,
+      "avg_score": 0.3959609343108606,
+      "mood": "calm",
+      "brightness": 0.5122175628063727,
+      "saturation": 0.33044258067810456,
+      "count": 7
+    },
+    {
+      "start": 101,
+      "end": 108,
+      "avg_score": 0.39578098716771765,
+      "mood": "calm",
+      "brightness": 0.4648105596405229,
+      "saturation": 0.2883923100490196,
+      "count": 7
+    },
+    {
+      "start": 13,
+      "end": 20,
+      "avg_score": 0.3957737194284725,
+      "mood": "calm",
+      "brightness": 0.5610980264501634,
+      "saturation": 0.3209341809640523,
+      "count": 7
+    },
+    {
+      "start": 13,
+      "end": 18,
+      "avg_score": 0.3941810532072695,
+      "mood": "calm",
+      "brightness": 0.5610980264501634,
+      "saturation": 0.3209341809640523,
+      "count": 5
+    },
+    {
+      "start": 11,
+      "end": 18,
+      "avg_score": 0.393493722704706,
+      "mood": "calm",
+      "brightness": 0.47973792381535946,
+      "saturation": 0.3456795087826798,
+      "count": 7
+    },
+    {
+      "start": 17,
+      "end": 24,
+      "avg_score": 0.39342817422928456,
+      "mood": "calm",
+      "brightness": 0.49218015982434643,
+      "saturation": 0.3254477507148693,
+      "count": 7
+    },
+    {
+      "start": 15,
+      "end": 22,
+      "avg_score": 0.3931917064152282,
+      "mood": "calm",
+      "brightness": 0.5307017207924837,
+      "saturation": 0.29777528850081697,
+      "count": 7
+    },
+    {
+      "start": 18,
+      "end": 23,
+      "avg_score": 0.3922166111814268,
+      "mood": "calm",
+      "brightness": 0.4570101868872549,
+      "saturation": 0.28735734528186274,
+      "count": 5
+    },
+    {
+      "start": 17,
+      "end": 22,
+      "avg_score": 0.39179195890815194,
+      "mood": "calm",
+      "brightness": 0.49218015982434643,
+      "saturation": 0.3254477507148693,
+      "count": 5
+    },
+    {
+      "start": 19,
+      "end": 24,
+      "avg_score": 0.3915501141977285,
+      "mood": "mystery",
+      "brightness": 0.4281211703431373,
+      "saturation": 0.2719018075980392,
+      "count": 5
+    },
+    {
+      "start": 18,
+      "end": 25,
+      "avg_score": 0.39120471453623556,
+      "mood": "calm",
+      "brightness": 0.4570101868872549,
+      "saturation": 0.28735734528186274,
+      "count": 7
+    },
+    {
+      "start": 23,
+      "end": 28,
+      "avg_score": 0.390841034344722,
+      "mood": "calm",
+      "brightness": 0.46399260876225484,
+      "saturation": 0.32338101256127444,
+      "count": 5
+    },
+    {
+      "start": 9,
+      "end": 16,
+      "avg_score": 0.3907572789322714,
+      "mood": "mystery",
+      "brightness": 0.4801295062295751,
+      "saturation": 0.25994210835375814,
+      "count": 7
+    },
+    {
+      "start": 22,
+      "end": 27,
+      "avg_score": 0.38991630217508444,
+      "mood": "calm",
+      "brightness": 0.47615496068218954,
+      "saturation": 0.33673087724673206,
+      "count": 5
+    },
+    {
+      "start": 11,
+      "end": 16,
+      "avg_score": 0.38876251493281033,
+      "mood": "calm",
+      "brightness": 0.47973792381535946,
+      "saturation": 0.3456795087826798,
+      "count": 5
+    },
+    {
+      "start": 10,
+      "end": 17,
+      "avg_score": 0.3882460717690489,
+      "mood": "mystery",
+      "brightness": 0.4629984936683007,
+      "saturation": 0.27901507608251636,
+      "count": 7
+    },
+    {
+      "start": 20,
+      "end": 25,
+      "avg_score": 0.38778444635813786,
+      "mood": "calm",
+      "brightness": 0.4195015701593137,
+      "saturation": 0.28410564746732025,
+      "count": 5
+    }
+  ]
+}

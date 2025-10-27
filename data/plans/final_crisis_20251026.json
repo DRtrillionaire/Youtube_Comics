@@ -1,0 +1,134 @@
+{
+  "story": "Final Crisis",
+  "week_start": "2025-10-26",
+  "timezone": "America/Los_Angeles",
+  "channel_name": "Epic Motion Comics",
+  "shorts_time": "09:00",
+  "medium_days": [
+    "Tue 12:00",
+    "Thu 12:00"
+  ],
+  "long_day": "Sun 17:00",
+  "pieces": [
+    {
+      "type": "short",
+      "title": "Final Crisis Part 1",
+      "duration_target": 50,
+      "word_count_target": 125,
+      "beat_summary": "Darkseid's return threatens reality itself",
+      "hook": "The God of Evil has returned",
+      "cliffhanger": "Tomorrow: everything changes",
+      "scheduled_datetime": "2025-10-26T09:00:00",
+      "filename": "final_crisis_short_01.mp4",
+      "status": "planned"
+    },
+    {
+      "type": "short",
+      "title": "Final Crisis Part 2",
+      "duration_target": 50,
+      "word_count_target": 125,
+      "beat_summary": "Heroes fall to the Anti-Life Equation",
+      "hook": "Free will itself is under attack",
+      "cliffhanger": "What happens next will shock you",
+      "scheduled_datetime": "2025-10-27T09:00:00",
+      "filename": "final_crisis_short_02.mp4",
+      "status": "planned"
+    },
+    {
+      "type": "short",
+      "title": "Final Crisis Part 3",
+      "duration_target": 50,
+      "word_count_target": 125,
+      "beat_summary": "Superman confronts the dying New Gods",
+      "hook": "Even Superman can't save us now",
+      "cliffhanger": "The real threat hasn't revealed itself",
+      "scheduled_datetime": "2025-10-28T09:00:00",
+      "filename": "final_crisis_short_03.mp4",
+      "status": "planned"
+    },
+    {
+      "type": "short",
+      "title": "Final Crisis Part 4",
+      "duration_target": 50,
+      "word_count_target": 125,
+      "beat_summary": "The Monitor's desperate last gambit",
+      "hook": "Nothing will ever be the same",
+      "cliffhanger": "Part 2 drops tomorrow!",
+      "scheduled_datetime": "2025-10-29T09:00:00",
+      "filename": "final_crisis_short_04.mp4",
+      "status": "planned"
+    },
+    {
+      "type": "short",
+      "title": "Final Crisis Part 5",
+      "duration_target": 50,
+      "word_count_target": 125,
+      "beat_summary": "Batman's ultimate sacrifice revealed",
+      "hook": "Batman's greatest sacrifice awaits",
+      "cliffhanger": "But that's just the beginning...",
+      "scheduled_datetime": "2025-10-30T09:00:00",
+      "filename": "final_crisis_short_05.mp4",
+      "status": "planned"
+    },
+    {
+      "type": "short",
+      "title": "Final Crisis Part 6",
+      "duration_target": 50,
+      "word_count_target": 125,
+      "beat_summary": "The Miracle Machine's cosmic power",
+      "hook": "Nothing will ever be the same",
+      "cliffhanger": "What happens next will shock you",
+      "scheduled_datetime": "2025-10-31T09:00:00",
+      "filename": "final_crisis_short_06.mp4",
+      "status": "planned"
+    },
+    {
+      "type": "short",
+      "title": "Final Crisis Part 7",
+      "duration_target": 50,
+      "word_count_target": 125,
+      "beat_summary": "Reality reborn through hope and will",
+      "hook": "Nothing will ever be the same",
+      "cliffhanger": "The real threat hasn't revealed itself",
+      "scheduled_datetime": "2025-11-01T09:00:00",
+      "filename": "final_crisis_short_07.mp4",
+      "status": "planned"
+    },
+    {
+      "type": "medium",
+      "title": "Final Crisis Chapter 1: The Anti-Life Equation spreads across Earth",
+      "duration_target": 360,
+      "word_count_target": 900,
+      "beat_summary": "Chapter 1: The Anti-Life Equation spreads across Earth",
+      "hook": "Free will itself is under attack",
+      "cliffhanger": "The full analysis continues next time",
+      "scheduled_datetime": "2025-10-28T12:00:00",
+      "filename": "final_crisis_medium_01.mp4",
+      "status": "planned"
+    },
+    {
+      "type": "medium",
+      "title": "Final Crisis Chapter 2: Heroes unite for the final battle",
+      "duration_target": 360,
+      "word_count_target": 900,
+      "beat_summary": "Chapter 2: Heroes unite for the final battle",
+      "hook": "This is the end of everything",
+      "cliffhanger": "The full analysis continues next time",
+      "scheduled_datetime": "2025-10-30T12:00:00",
+      "filename": "final_crisis_medium_02.mp4",
+      "status": "planned"
+    },
+    {
+      "type": "medium",
+      "title": "Final Crisis Chapter 3: Superman's song saves the multiverse",
+      "duration_target": 360,
+      "word_count_target": 900,
+      "beat_summary": "Chapter 3: Superman's song saves the multiverse",
+      "hook": "Even Superman can't save us now",
+      "cliffhanger": "Don't miss what happens next",
+      "scheduled_datetime": "2025-10-26T17:00:00",
+      "filename": "final_crisis_medium_03.mp4",
+      "status": "planned"
+    }
+  ]
+}

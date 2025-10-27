@@ -1,0 +1,21 @@
+{
+  "content_piece": {
+    "type": "short",
+    "title": "Final Crisis Part 1",
+    "duration_target": 50,
+    "word_count_target": 125,
+    "beat_summary": "Darkseid's return threatens reality itself",
+    "hook": "The God of Evil has returned",
+    "cliffhanger": "Tomorrow: everything changes",
+    "scheduled_datetime": "2025-10-26T09:00:00",
+    "filename": "final_crisis_short_01.mp4",
+    "status": "planned"
+  },
+  "video_file": "/Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/outputs/weekly/short/final_crisis_short_01.mp4",
+  "metadata": {
+    "title": "Pending Upload",
+    "description": "Upload pending YouTube authentication"
+  },
+  "created_at": "2025-10-26T02:07:03.097853",
+  "status": "pending_yt_auth"
+}

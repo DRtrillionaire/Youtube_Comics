@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Status</title>
+  <style>
+    body { font-family: -apple-system, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif; background:#0f0f17; color:#e8e8f0; margin:0; }
+    header { padding: 16px 24px; background:#161626; border-bottom:1px solid #24243a; }
+    main { padding: 20px 24px; }
+    section { margin-bottom: 28px; }
+    h1 { font-size: 20px; margin:0; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:16px; }
+    .card { background:#161626; border:1px solid #24243a; border-radius:10px; padding:16px; }
+    pre { white-space: pre-wrap; word-break: break-word; background:#0f0f17; padding:12px; border-radius:8px; border:1px solid #24243a; }
+    code { color:#aef; }
+    .ok { color:#9f9; }
+    .bad { color:#f99; }
+    table { width:100%; border-collapse: collapse; }
+    th, td { padding:8px; border-bottom:1px solid #24243a; font-size: 14px; }
+    th { text-align:left; color:#aab; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>System Status</h1>
+  </header>
+  <main>
+    <section class="grid">
+      <div class="card">
+        <h3>Health</h3>
+        <div id="health"></div>
+      </div>
+      <div class="card">
+        <h3>Ingest Queue</h3>
+        <div id="queue"></div>
+      </div>
+    </section>
+    <section class="card">
+      <h3>Raw Health JSON</h3>
+      <pre id="healthRaw"></pre>
+    </section>
+    <section class="card">
+      <h3>Raw Queue JSON</h3>
+      <pre id="queueRaw"></pre>
+    </section>
+  </main>
+<script>
+async function fetchJSON(url){
+  const r = await fetch(url);
+  return await r.json();
+}
+function fmtBytes(n){ if(!n && n!==0) return '?'; const k=1024; const sizes=['B','KB','MB','GB','TB']; const i=Math.floor(Math.log(n)/Math.log(k)); return (n/Math.pow(k,i)).toFixed(1)+' '+sizes[i]; }
+function el(id){ return document.getElementById(id); }
+async function refresh(){
+  try {
+    const h = await fetchJSON('/api/health');
+    const q = await fetchJSON('/api/ingest/status');
+    const d = h.data || {};
+    const ff = d.ffmpeg || {}; const fp = d.ffprobe || {};
+    const counts = d.counts || {}; const sys = d.system || {}; const disk = sys.disk || {}; const la = sys.loadavg || {};
+    el('health').innerHTML = `
+      <table>
+        <tr><th>ffmpeg</th><td class="${ff.ok?'ok':'bad'}">${ff.ok?'OK':'Missing'}</td><td><code>${ff.line||''}</code></td></tr>
+        <tr><th>ffprobe</th><td class="${fp.ok?'ok':'bad'}">${fp.ok?'OK':'Missing'}</td><td><code>${fp.line||''}</code></td></tr>
+        <tr><th>Panels</th><td colspan="2">${counts.panels||0}</td></tr>
+        <tr><th>Videos</th><td colspan="2">${counts.outputs||0}</td></tr>
+        <tr><th>Disk</th><td colspan="2">${fmtBytes(disk.free)} free / ${fmtBytes(disk.total)} total</td></tr>
+        <tr><th>Load</th><td colspan="2">${la['1m']||'?'} ${la['5m']||'?'} ${la['15m']||'?'}</td></tr>
+      </table>`;
+    const data = q.data || {queue:[], history:[]};
+    const rows = (data.queue||[]).map(it=>`<tr><td>${new Date((it.ts||0)*1000).toLocaleString()}</td><td>${it.story||''}</td><td>${it.kind||''}</td><td>${it.status||''}</td><td>${it.attempts||0}</td></tr>`).join('');
+    el('queue').innerHTML = `<table><tr><th>Queued</th><th>Story</th><th>Kind</th><th>Status</th><th>Attempts</th></tr>${rows||'<tr><td colspan=5>Empty</td></tr>'}</table>`;
+    el('healthRaw').textContent = JSON.stringify(h.data||{}, null, 2);
+    el('queueRaw').textContent = JSON.stringify(q.data||{}, null, 2);
+  } catch(e) {
+    el('health').textContent = 'Error loading status';
+    el('queue').textContent = 'Error loading queue';
+  }
+}
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>

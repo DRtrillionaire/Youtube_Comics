@@ -1,0 +1,115 @@
+{
+  "story": "Infinite Crisis",
+  "kind": "medium",
+  "total_panels": 40,
+  "moments": [
+    {
+      "start": 11,
+      "end": 20,
+      "avg_score": 0.24343848100121038,
+      "mood": "tense",
+      "brightness": 0.14062882965686274,
+      "saturation": 0.09298566431781045,
+      "count": 9
+    },
+    {
+      "start": 26,
+      "end": 35,
+      "avg_score": 0.2423851130248717,
+      "mood": "tense",
+      "brightness": 0.21239532271241832,
+      "saturation": 0.13440116932189541,
+      "count": 9
+    },
+    {
+      "start": 14,
+      "end": 21,
+      "avg_score": 0.24218575096945102,
+      "mood": "tense",
+      "brightness": 0.13948120915032677,
+      "saturation": 0.17494510825163398,
+      "count": 7
+    },
+    {
+      "start": 15,
+      "end": 22,
+      "avg_score": 0.24147865857125247,
+      "mood": "tense",
+      "brightness": 0.1686526628880719,
+      "saturation": 0.16284530739379086,
+      "count": 7
+    },
+    {
+      "start": 13,
+      "end": 20,
+      "avg_score": 0.2410732042818417,
+      "mood": "tense",
+      "brightness": 0.1349673202614379,
+      "saturation": 0.15095549938725492,
+      "count": 7
+    },
+    {
+      "start": 10,
+      "end": 19,
+      "avg_score": 0.24088380434625645,
+      "mood": "tense",
+      "brightness": 0.14270609936683007,
+      "saturation": 0.08933249080882354,
+      "count": 9
+    },
+    {
+      "start": 12,
+      "end": 19,
+      "avg_score": 0.24032386726190083,
+      "mood": "tense",
+      "brightness": 0.13723192401960785,
+      "saturation": 0.11671453737745097,
+      "count": 7
+    },
+    {
+      "start": 5,
+      "end": 12,
+      "avg_score": 0.23935853905724466,
+      "mood": "tense",
+      "brightness": 0.1612716375612745,
+      "saturation": 0.14008438010620913,
+      "count": 7
+    },
+    {
+      "start": 24,
+      "end": 31,
+      "avg_score": 0.236584938888149,
+      "mood": "tense",
+      "brightness": 0.1675698274101307,
+      "saturation": 0.13482019761029412,
+      "count": 7
+    },
+    {
+      "start": 9,
+      "end": 18,
+      "avg_score": 0.236546346460897,
+      "mood": "tense",
+      "brightness": 0.16800513174019607,
+      "saturation": 0.10358743106617646,
+      "count": 9
+    },
+    {
+      "start": 9,
+      "end": 16,
+      "avg_score": 0.2363321959308547,
+      "mood": "tense",
+      "brightness": 0.16800513174019607,
+      "saturation": 0.10358743106617646,
+      "count": 7
+    },
+    {
+      "start": 28,
+      "end": 35,
+      "avg_score": 0.2360971402610106,
+      "mood": "tense",
+      "brightness": 0.16129876429738563,
+      "saturation": 0.11592116013071896,
+      "count": 7
+    }
+  ]
+}

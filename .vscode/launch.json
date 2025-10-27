@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Pipeline",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/pipeline.py",
+      "args": ["--config", "configs/story.yaml"],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}

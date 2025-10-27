@@ -1,0 +1,5 @@
+date,type,week,episode_number,title,planned_path,status,part_id,duration_estimate,timezone
+2024-01-30,episode,1,1,sample_public_domain_story - The Beginning - Formation,/Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/plans/jl-origin-commentary-test123/outputs/episodes/episode_001.mp4,planned,jl_origin_part_1,18,America/New_York
+2024-02-02,episode,1,2,sample_public_domain_story - First Mission - Unity,/Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/plans/jl-origin-commentary-test123/outputs/episodes/episode_002.mp4,planned,jl_origin_part_2,16,America/New_York
+2024-02-06,episode,2,3,sample_public_domain_story - Growing Pains - Teamwork,/Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/plans/jl-origin-commentary-test123/outputs/episodes/episode_003.mp4,planned,jl_origin_part_3,17,America/New_York
+2024-02-09,episode,2,4,sample_public_domain_story - Unity - True Heroes,/Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/plans/jl-origin-commentary-test123/outputs/episodes/episode_004.mp4,planned,jl_origin_part_4,19,America/New_York

@@ -1,0 +1,32 @@
+# Example story configuration for the motion-comic studio pipeline.
+# TODO: validate via Pydantic model before execution.
+project_name: sample_public_domain_story
+source:
+  type: images
+  path: samples/public_domain/pages
+pages:
+  start: 1
+  end: 4
+mode: commentary
+# license_proof: /absolute/path/to/license_proof.pdf
+commentary:
+  cadence: 2
+  min_words: 120
+voices:
+  narrator: placeholder_voice_id
+  commentary: placeholder_voice_id
+video:
+  resolution: "1920x1080"
+  fps: 30
+shorts:
+  enable: true
+  max_duration_seconds: 60
+upload:
+  dry_run: true
+  channel_id: ""
+  visibility: private
+safety:
+  enable_content_hashing: true
+  profanity_filter: true
+  allow_network_ops: false
+start_date: 2025-01-06

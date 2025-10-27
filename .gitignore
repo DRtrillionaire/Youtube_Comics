@@ -1,0 +1,33 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+env/
+frontend/node_modules/
+
+# Tooling artifacts
+.mypy_cache/
+.pytest_cache/
+.coverage
+coverage.xml
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+
+# Logs and media outputs
+logs/
+data/outputs/
+data/panels/
+data/pages/
+data/audio/
+data/music/
+data/sfx/
+data/thumbs/
+temp/
+useable comics/
+
+# Environment files
+.env

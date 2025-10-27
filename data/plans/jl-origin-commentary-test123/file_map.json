@@ -1,0 +1,18 @@
+{
+  "input_files": [],
+  "output_mappings": {
+    "episodes": "data/plans/jl-origin-commentary-test123/outputs/episodes/",
+    "thumbnails": "data/plans/jl-origin-commentary-test123/outputs/thumbnails/",
+    "metadata": "data/plans/jl-origin-commentary-test123/outputs/metadata/"
+  },
+  "file_requirements": {
+    "min_input_files": 0,
+    "supported_formats": [".pdf", ".cbr", ".cbz", ".jpg", ".png"],
+    "max_file_size_mb": 100
+  },
+  "processing_notes": [
+    "Commentary mode: No input files required",
+    "Will use official comic metadata and descriptions",
+    "Generated content will be transformative commentary"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "content_piece": {
+    "type": "short",
+    "title": "Final Crisis Part 2",
+    "duration_target": 50,
+    "word_count_target": 125,
+    "beat_summary": "Heroes fall to the Anti-Life Equation",
+    "hook": "Free will itself is under attack",
+    "cliffhanger": "What happens next will shock you",
+    "scheduled_datetime": "2025-10-27T09:00:00",
+    "filename": "final_crisis_short_02.mp4",
+    "status": "planned"
+  },
+  "video_file": "/Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/outputs/Final_Crisis/short/final.mp4",
+  "metadata": {
+    "title": "Pending Upload",
+    "description": "Upload pending YouTube authentication"
+  },
+  "created_at": "2025-10-26T02:07:03.209722",
+  "status": "pending_yt_auth"
+}

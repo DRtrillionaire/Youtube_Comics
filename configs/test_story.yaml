@@ -1,0 +1,33 @@
+project_name: batman_test_story
+workspace_root: outputs/test_story
+title: Batman Test Story
+source:
+  type: images
+  path: outputs/test_story
+pages:
+  start: 1
+  end: 5
+mode: commentary
+commentary:
+  style: analytical
+  disclaimer: true
+  fair_use_justification: "Educational analysis and critique of comic narrative structure"
+  cadence: 5
+  min_words: 100
+voices:
+  narrator: local_tts
+video:
+  resolution: "1920x1080"
+  fps: 30
+shorts:
+  enable: true
+  max_duration_seconds: 60
+upload:
+  dry_run: true
+  visibility: unlisted
+safety:
+  enable_content_hashing: true
+  profanity_filter: false
+  allow_network_ops: false
+target_duration: 45
+enable_gpt_enhancement: false

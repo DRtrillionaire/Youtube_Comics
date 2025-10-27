@@ -1,0 +1,26 @@
+{
+  "generated": [
+    {
+      "story": "Final Crisis",
+      "kind": "short",
+      "script": null,
+      "mp3": {
+        "path": "/Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/audio/final_crisis_short.mp3",
+        "exists": true,
+        "duration": 42.681134,
+        "size_bytes": 1025714,
+        "width": null,
+        "height": null
+      },
+      "mp4": {
+        "path": "/Users/sulimanbabakarkhail/Desktop/Youtube_comics/data/outputs/Final_Crisis/short/final.mp4",
+        "exists": true,
+        "duration": 50.0,
+        "size_bytes": 3340180,
+        "width": 1080,
+        "height": 1920
+      },
+      "skipped": true
+    }
+  ]
+}
