@@ -786,8 +786,9 @@ class WeeklyVideoAssembler:
                     ow = int(cw / scale)
                     oh = int(ch / scale)
                     boxes.append((ox, oy, ow, oh))
-            # Limit to top 3 largest boxes
+            # Limit to top 3 largest boxes, then sort into reading order (top-to-bottom, then left-to-right)
             boxes = sorted(boxes, key=lambda b: b[2]*b[3], reverse=True)[:3]
+            boxes = sorted(boxes, key=lambda b: (b[1], b[0]))
         except Exception:
             boxes = []
         if not boxes:

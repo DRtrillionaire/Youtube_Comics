@@ -42,6 +42,19 @@ def panels_for_range(ws: Path, story: str, kind: str, start: int, end: int) -> L
     return allp[start:end_clamped]
 
 
+def choose_panels_for_episode(ws: Path, story: str, kind: str, idx: int, start: int, end: int) -> List[Path]:
+    """Episode-aware selection.
+    - Ep1 (intro): cover + first few pages (2-3), to set tone without flashing many pages.
+    - Others: default chunk.
+    """
+    base = panels_for_range(ws, story, kind, start, end)
+    if idx == 1 and kind == "short" and base:
+        # Heuristic: treat first image as cover; then pick next up to 3 pages
+        keep_next = 3
+        return base[:1 + min(keep_next, max(0, len(base) - 1))]
+    return base
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--story", required=True)
@@ -74,7 +87,7 @@ def main():
         idx = int(ep.get("idx", 1))
         start = int(ep.get("start", 0))
         end = int(ep.get("end", start + 1))
-        panels = panels_for_range(ws, story, kind, start, end)
+        panels = choose_panels_for_episode(ws, story, kind, idx, start, end)
         if not panels:
             continue
         # Use analysis reading times for readability-aware pacing
@@ -87,11 +100,22 @@ def main():
         base = f"{story.replace(' ','_').lower()}_{kind}_ep_{idx:02d}"
         audio_path = ws / "data" / "audio" / f"{base}.mp3"
         cap_path = ws / "data" / "captions" / f"{base}.srt"
+        # Optional SSML conversion for edge-tts (gentle pauses between sentences)
+        use_ssml = os.environ.get("YTC_TTS_SSML", "0") == "1"
+        if use_ssml:
+            import re
+            parts = re.split(r"(?<=[.!?])\s+", script_text.strip())
+            sents = [p.strip() for p in parts if p.strip()]
+            inner = "".join([f"<s>{s}</s><break time='250ms'/>" for s in sents])
+            script_for_tts = f"<speak>{inner}</speak>"
+        else:
+            script_for_tts = script_text
         # Prosody and voice tuning via env (fallbacks chosen for human tone)
         tts_voice = os.environ.get("YTC_TTS_VOICE", "en-US-GuyNeural")
         tts_rate = os.environ.get("YTC_TTS_RATE", "-5%")
         tts_pitch = os.environ.get("YTC_TTS_PITCH", None)
-        tts_info = synthesize_tts(script_text, str(audio_path), voice=tts_voice, rate=tts_rate, pitch=tts_pitch)
+        tts_info = synthesize_tts(script_for_tts, str(audio_path), voice=tts_voice, rate=tts_rate, pitch=tts_pitch)
+        # For intro with fewer pages, allow a slightly shorter or equal target; readability scaling will stretch per-panel
         total_target = float(ep.get("seconds", sum(pdurs) if pdurs else (90.0 if kind == 'short' else 6*60.0)))
         cap_file, _ = save_srt(script_text, str(cap_path), float(tts_info.get("seconds", total_target)))
         # Render with readability-aware durations

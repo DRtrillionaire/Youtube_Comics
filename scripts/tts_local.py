@@ -150,9 +150,17 @@ def synthesize_tts(
             engine.setProperty('volume', 1.0)
         except Exception:
             pass
+        # If text is SSML, strip tags for pyttsx3 which doesn't support SSML
+        speak_text = text
+        if speak_text.strip().startswith("<speak"):
+            try:
+                import re as _re
+                speak_text = _re.sub(r"<[^>]+>", " ", speak_text)
+            except Exception:
+                speak_text = text
         with tempfile.TemporaryDirectory() as td:
             aiff = Path(td) / "tts.aiff"
-            engine.save_to_file(text, str(aiff))
+            engine.save_to_file(speak_text, str(aiff))
             engine.runAndWait()
             _ffmpeg_convert_to_mp3(aiff, out)
         return {"path": str(out), "seconds": float(seconds)}
