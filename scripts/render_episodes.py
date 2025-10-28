@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 from pathlib import Path
 from typing import Dict, Any, List, Optional
 
@@ -80,13 +81,17 @@ def main():
         pdurs: Optional[List[float]] = None
         if read_secs and len(read_secs) >= end:
             pdurs = [float(max(1.8, read_secs[i])) for i in range(start, end)]
-        # Narration with continuity
-        script_text = narrate_episode(analysis, ep, prev_summary_text)
+        # Narration with continuity and visual beat alignment
+        script_text = narrate_episode(analysis, ep, prev_summary_text, panels=panels, kind=kind)
         prev_summary_text = episode_summary(analysis.get("story", story), str(ep.get("arc") or "Story"), start, end)
         base = f"{story.replace(' ','_').lower()}_{kind}_ep_{idx:02d}"
         audio_path = ws / "data" / "audio" / f"{base}.mp3"
         cap_path = ws / "data" / "captions" / f"{base}.srt"
-        tts_info = synthesize_tts(script_text, str(audio_path))
+        # Prosody and voice tuning via env (fallbacks chosen for human tone)
+        tts_voice = os.environ.get("YTC_TTS_VOICE", "en-US-GuyNeural")
+        tts_rate = os.environ.get("YTC_TTS_RATE", "-5%")
+        tts_pitch = os.environ.get("YTC_TTS_PITCH", None)
+        tts_info = synthesize_tts(script_text, str(audio_path), voice=tts_voice, rate=tts_rate, pitch=tts_pitch)
         total_target = float(ep.get("seconds", sum(pdurs) if pdurs else (90.0 if kind == 'short' else 6*60.0)))
         cap_file, _ = save_srt(script_text, str(cap_path), float(tts_info.get("seconds", total_target)))
         # Render with readability-aware durations

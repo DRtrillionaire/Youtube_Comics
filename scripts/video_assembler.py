@@ -269,6 +269,8 @@ class WeeklyVideoAssembler:
                 if select_for_short:
                     return select_for_short(panels, min_panels)
             return panels[:min_panels]
+        # If not enough panels exist yet, just return whatever is available (may be empty)
+        return panels[:min_panels]
 
     def select_panels(self, story: str, kind: str, title: str, beat_text: str, min_panels: int) -> List[Path]:
         """Public helper to choose panels for rendering using the same logic as internal selection."""
@@ -836,6 +838,7 @@ class WeeklyVideoAssembler:
             k = total / max(1e-6, sum(durations))
             durations = [d * k for d in durations]
         temp_vids = []
+        temp_durs: List[float] = []
         log_tail = ""
         try:
             # Decide cinematic style and mood-aware parameters
@@ -933,6 +936,7 @@ class WeeklyVideoAssembler:
                 for sidx, box in enumerate(sub_boxes):
                     stmp = self.temp_dir / f"p_{idx:02d}_{sidx:02d}.mp4"
                     temp_vids.append(stmp)
+                    temp_durs.append(sub_d)
                     svf = []
                     if len(sub_boxes) > 1:
                         x, y, w0, h0 = box
@@ -979,17 +983,54 @@ class WeeklyVideoAssembler:
                     with limiter.ffmpeg():
                         res = subprocess.run(cmd, capture_output=True, text=True, check=True)
                     log_tail = "\n".join(res.stderr.splitlines()[-20:])
-            # concat list
-            concat = self.temp_dir / "panels.txt"
-            with open(concat, "w") as f:
-                for t in temp_vids:
-                    f.write(f"file '{t}'\n")
+            # Merge segments: optional crossfade or concat copy
             base = self.temp_dir / "base_panels.mp4"
-            with limiter.ffmpeg():
-                res = subprocess.run([
-                    "ffmpeg","-y","-f","concat","-safe","0","-i",str(concat),"-c","copy","-threads", safe_ffmpeg_threads(), str(base)
-                ], capture_output=True, text=True, check=True)
-            log_tail = "\n".join(res.stderr.splitlines()[-20:])
+            use_xfade = (os.environ.get("YTC_XFADE", "0") == "1") and len(temp_vids) >= 2
+            xf_d = 0.3
+            try:
+                xf_d = float(os.environ.get("YTC_XFADE_DUR", str(xf_d)))
+            except Exception:
+                xf_d = 0.3
+            if use_xfade:
+                # Build a filter_complex that chains xfade transitions between all segments
+                cmd = ["ffmpeg", "-y"]
+                for t in temp_vids:
+                    cmd += ["-i", str(t)]
+                # Chain: [0:v][1:v]xfade=... [v01]; [v01][2:v]xfade=... [v02]; ...
+                fc_parts = []
+                prev = "[0:v]"
+                cum = float(temp_durs[0])
+                for i in range(1, len(temp_vids)):
+                    cur = f"[{i}:v]"
+                    out = f"[v{i:02d}]"
+                    offset = max(0.0, cum - xf_d)
+                    fc_parts.append(f"{prev}{cur}xfade=transition=fade:duration={xf_d:.3f}:offset={offset:.3f}{out}")
+                    prev = out
+                    # xfade reduces combined by xf_d
+                    cum = cum + float(temp_durs[i]) - xf_d
+                cmd += ["-filter_complex", ";".join(fc_parts)]
+                cmd += ["-map", prev]
+                use_hw = os.environ.get("YTC_HWACCEL") == "1"
+                vcodec = "h264_videotoolbox" if use_hw else "libx264"
+                cmd += ["-c:v", vcodec, "-preset", "fast", "-pix_fmt", "yuv420p", "-r", str(spec.fps), "-an"]
+                if use_hw:
+                    cmd += ["-b:v", spec.bitrate]
+                else:
+                    cmd += ["-crf", "22"]
+                cmd += ["-threads", safe_ffmpeg_threads(), str(base)]
+                with limiter.ffmpeg():
+                    res = subprocess.run(cmd, capture_output=True, text=True, check=True)
+                log_tail = "\n".join(res.stderr.splitlines()[-20:])
+            else:
+                concat = self.temp_dir / "panels.txt"
+                with open(concat, "w") as f:
+                    for t in temp_vids:
+                        f.write(f"file '{t}'\n")
+                with limiter.ffmpeg():
+                    res = subprocess.run([
+                        "ffmpeg","-y","-f","concat","-safe","0","-i",str(concat),"-c","copy","-threads", safe_ffmpeg_threads(), str(base)
+                    ], capture_output=True, text=True, check=True)
+                log_tail = "\n".join(res.stderr.splitlines()[-20:])
             # subtitles burn (optional)
             vf_chain = []
             # For shorts, prioritize panel visuals over text: hide burned-in subs unless explicitly enabled

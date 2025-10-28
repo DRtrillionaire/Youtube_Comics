@@ -83,3 +83,54 @@ def describe_panels(panels: List[Path], story: str, kind: str) -> str:
     )
     outro = " The moment builds, framing the conflict with momentum and clarity."
     return (intro + body + outro).strip()
+
+
+def _beat_template(s: float, v: float, c: float, e: float, face: float, pos: int, total: int) -> str:
+    """Return a short, natural present-tense line tailored to per-panel cues.
+    Inputs in ~0..1. Avoids naming characters; focuses on visible mood and motion.
+    """
+    leadins = [
+        "We slide in",
+        "The frame settles",
+        "We ease across",
+        "A quick shift",
+        "The camera drifts",
+        "We hold for a breath",
+    ]
+    lead = leadins[pos % len(leadins)]
+    mood = "tense" if v < 0.35 else ("muted" if s < 0.28 else ("bold" if (v > 0.7 and s > 0.45) else "measured"))
+    pace = "quick" if (e > 0.45 or c > 0.5) else "steady"
+    focus = "close" if face > 0.1 else "wide"
+    # Build a compact clause mix; keep to ~12–16 words
+    bits: List[str] = []
+    if focus == "close":
+        bits.append("on faces and motive")
+    else:
+        bits.append("over wide inks and motion")
+    if mood in ("tense", "muted"):
+        bits.append("with quiet pressure")
+    elif mood == "bold":
+        bits.append("with color hitting hard")
+    else:
+        bits.append("with lines breathing")
+    if pace == "quick":
+        bits.append("before the cut")
+    else:
+        bits.append("long enough to land")
+    return f"{lead} {', '.join(bits)}."
+
+
+def describe_beats(panels: List[Path], limit: int | None = None) -> List[str]:
+    """Produce a list of short, human-sounding beat lines, one per panel (or up to limit).
+    Uses the same light metrics as describe_panels. Keeps each line concise for TTS.
+    """
+    if not panels:
+        return []
+    beats: List[str] = []
+    n = len(panels)
+    use_n = min(n, limit if isinstance(limit, int) and limit > 0 else n)
+    for i, p in enumerate(panels[:use_n]):
+        s, v, c, e = _metrics(p)
+        f = _face_cue(p)
+        beats.append(_beat_template(s, v, c, e, f, i, use_n))
+    return beats
