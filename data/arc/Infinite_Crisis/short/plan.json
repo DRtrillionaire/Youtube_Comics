@@ -4,45 +4,46 @@
       "idx": 1,
       "start": 0,
       "end": 6,
-      "seconds": 14.9,
+      "seconds": 14.91,
       "arc": "Setup"
     },
     {
       "idx": 2,
       "start": 6,
-      "end": 12,
-      "seconds": 14.86,
+      "end": 11,
+      "seconds": 12.45,
       "arc": "Setup"
     },
     {
       "idx": 3,
-      "start": 12,
-      "end": 18,
-      "seconds": 14.62,
+      "start": 11,
+      "end": 17,
+      "seconds": 14.68,
       "arc": "Setup"
     },
     {
       "idx": 4,
-      "start": 18,
-      "end": 24,
-      "seconds": 14.25,
+      "start": 17,
+      "end": 23,
+      "seconds": 14.33,
       "arc": "Setup"
     },
     {
       "idx": 5,
-      "start": 24,
-      "end": 30,
-      "seconds": 13.95,
+      "start": 23,
+      "end": 29,
+      "seconds": 14.01,
       "arc": "Setup"
     },
     {
       "idx": 6,
-      "start": 30,
-      "end": 36,
-      "seconds": 13.93,
+      "start": 29,
+      "end": 33,
+      "seconds": 9.07,
       "arc": "Rising Action"
     }
   ],
   "total_panels": 120,
-  "chunk_panels": 6
+  "by": "beats",
+  "target_sec": 15.0
 }
