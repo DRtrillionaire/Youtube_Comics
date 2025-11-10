@@ -1,0 +1,10 @@
+# Panel segmentation configuration
+adaptive_block: 25   # odd number; local threshold window size
+adaptive_C: 10.0
+open_kernel: 3
+close_kernel: 7
+min_area_frac: 0.03
+max_area_frac: 0.95
+min_aspect: 0.2
+max_aspect: 5.0
+row_tol: 28  # px tolerance to group row lines

@@ -1,304 +1,169 @@
-# 🎬 Weekly Comic Video Automation# Comics Catalog + Upload + Scheduling UI
+# 🎬 Motion Comic Studio
 
+Production-grade pipeline to turn comic storylines into episodic motion-comics (shorts and medium videos) with human-sounding narration, beat-aware planning, OpenCV panel segmentation, optional OCR-driven pacing, TTS + captions, and ffmpeg assembly.
 
+Key goals:
 
-**Transform comic storylines into scheduled YouTube content automatically**A production-grade system for creating motion comics content with strict policy enforcement and no DRM circumvention.
+- Never stall: deterministic, resume-safe, idempotent
+- Watchable: legible captions, cinematic polish, music ducking (scaffolded)
+- Legal: commentary mode, no DRM circumvention, complete logs
 
+## Quick start
 
+```bash
+# 1) Create venv and install deps
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 
-## 🚀 What This Does## 🚀 Quick Start
+# 2) Segment panels (CPU-only, safe)
+python -m scripts.segment \
+  --input data/pages/Infinite_Crisis \
+  --out data/panels/Infinite_Crisis \
+  --config configs/seg.yaml \
+  --limit 3
 
+# 3) (Optional) OCR + topics, then build pacing
+python -m scripts.ocr_topics \
+  --panels data/panels/Infinite_Crisis \
+  --out data/ocr/Infinite_Crisis \
+  --limit 3 \
+  --lang eng
+python -m scripts.build_pacing --story "Infinite Crisis"   # writes pacing.json
 
+# (Optional) Visual semantics with GPT-4o/Gemini (sample first N panels)
+python -m scripts.visual_semantics --story "Infinite Crisis" --kind short --limit 12
 
-Input a single storyline (e.g., "Final Crisis") and this system automatically:**✅ VERIFIED WORKING: Double-click `oneclick/OneClick.app` to launch the entire application!**
+# (Optional) Build interest scores from OCR + research keywords
+python -m scripts.build_interest --story "Infinite Crisis"
 
+# 4) Beats + plan (shorts ~15s)
+python -m scripts.story_understanding --story "Infinite Crisis" --kind short
+python -m scripts.arc_planner \
+  --story "Infinite Crisis" \
+  --kind short \
+  --target 15 \
+  --use-beats \
+  --use-ocr \
+  --use-research \
+  --use-interest \
+  --max_eps 6
 
-
-- **Breaks down** the story into 7 daily shorts + 2-3 medium videos The one-click launcher will:
-
-- **Generates scripts** with dramatic commentary and proper timing- ✅ Set up Python environment and dependencies
-
-- **Creates videos** with format detection (1080x1920 shorts, 1920x1080 medium)- ✅ Configure frontend environment 
-
-- **Schedules YouTube uploads** with SEO-optimized metadata- ✅ Start FastAPI backend (port 8787)
-
-- **Provides evidence** tables with video IDs and scheduling confirmation- ✅ Start Next.js frontend (port 3000)
-
-- ✅ Open your browser automatically
-
-## ⚡ Quick Start- ✅ Provide health monitoring and logging
-
-
-
-```bashNo terminal commands needed - just double-click and go! 🎉
-
-# Install dependencies
-
-pip install -r requirements.txt## 📋 System Requirements
-
-
-
-# Run full automation for any comic storyline- **macOS** (for one-click launcher)
-
-python weekly_automation.py "Final Crisis"- **Python 3.8+** - [Download from python.org](https://python.org)
-
-- **Node.js 16+** (optional) - [Download from nodejs.org](https://nodejs.org)
-
-# Or start the web interface- **FFmpeg** (optional, for video processing)
-
-python weekly_automation.py --ui
-
-# Then visit: http://localhost:8000/weekly## 🎯 Features
-
+# 5) Render a couple episodes (writes SSML + manifest per episode)
+python -m scripts.render_episodes --story "Infinite Crisis" --kind short --limit 2
 ```
 
-### 📚 Enhanced Catalog System
+Tip: To disable OCR pacing during render, set `YTC_USE_PACING=0`.
 
-## 📋 System Components- **DC Comics**: Batman, Superman, Justice League, Green Lantern storylines
+## Multi‑model setup (safe & modular)
 
-- **Marvel Comics**: Spider-Man, X-Men, Avengers, Daredevil arcs
+- Visual + semantic understanding (optional):
+  - Config: `configs/vision_ai.yaml` (disabled by default)
+  - Providers: OpenAI GPT‑4o / Gemini 1.5 Pro
+  - Env: `YTC_AI_VISUAL=1`, plus `OPENAI_API_KEY` or `GOOGLE_API_KEY`
+  - CLI: `scripts.visual_semantics` → writes `data/story/<Story>/visual.json`
 
-### Core Automation Scripts- **Official Links**: Direct links to legal sources (DC.com, Comixology, Marvel.com)
+- Narration/commentary shaping:
+  - Config: `configs/ai.yaml` (disabled by default)
+  - Provider options: `openai` (cloud), `gemini` (cloud), `ollama` (local Mistral/Gemma)
+  - Env toggles: `YTC_AI_NARRATION=1`, `OPENAI_API_KEY` or `GOOGLE_API_KEY`; for local fallback: `OLLAMA_MODEL`, `OLLAMA_BASE`
+  - Determinism: optional `YTC_SEED` influences caching keys and prompts
 
-- **`weekly_planner.py`** - Breaks storylines into scheduled content pieces- **Rich Metadata**: Reading orders, plot summaries, character information
+- Story research (spoiler‑safe): see `configs/research.yaml` and `scripts.story_research`
 
-- **`script_generator.py`** - Creates dramatic commentary with precise timing
+- TTS kept separate:
+  - Default Edge‑TTS via `scripts/tts_local.py` (SSML optional via `YTC_TTS_SSML=1`)
+  - Optional ElevenLabs provider can be added alongside without changing narration logic
 
-- **`video_assembler.py`** - Generates format-correct videos with fallbacks### 🛡️ Policy Enforcement
+## Deterministic artifacts and SSML
 
-- **`youtube_scheduler.py`** - Handles batch upload and scheduling- **Strict Validation**: Blocks any content downloading/fetching attempts
+- Per‑episode files (under `data/outputs/.../episodes`):
+  - `<base>.ssml` — the exact SSML or raw text sent to TTS
+  - `<base>.manifest.json` — panels, durations, narration text, SSML path, TTS settings, and relevant env (seed/pacing)
+- Caching:
+  - All LLM calls cached by hashed payloads in `data/cache/llm*` directories
+  - Set `YTC_SEED` to stabilize prompt variants and cache keys when re‑prompting
 
-- **`weekly_automation.py`** - Master orchestration script- **License Verification**: Requires proof for commercial use
+## Core structure
 
-- **Commentary Mode**: Approved transformative use for DC/Marvel
+- `scripts/`
+  - `segment.py` — OpenCV panel segmentation CLI (CPU-only)
+  - `ocr_topics.py` — OCR panels (pytesseract if installed), compute TF‑IDF topics
+  - `build_pacing.py` — Convert OCR text to per-panel `pacing.json`
+  - `build_interest.py` — Compute per-panel interest from OCR texts and research keywords
+  - `visual_semantics.py` — Multimodal visual semantics via GPT‑4o/Gemini (optional)
+  - `build_highlights.py` — Rank cinematic highlight windows (edge + interest + cast)
+  - `render_highlights.py` — Render multi-aspect highlight variants (9:16, 16:9, 1:1)
+  - `story_understanding.py` — Derive `beats.json` (visual+text deltas)
+  - `arc_planner.py` — Build `plan.json` (beats/panels/time), supports `--use-ocr`, `--use-research`, `--use-interest`
+  - `render_episodes.py` — Assemble episodes (ffmpeg), TTS, captions, thumbs; writes SSML + manifest
+  - `episodic_narrator.py` and `scene_narrator.py` — Humanized narration with style config
+  - `cleanup.py` — Safe, dry-run cleanup of generated artifacts
+  - `story_research.py` — Optional AI story bible synthesis (spoiler-safe)
+- `services/` — cv, nlp, vision, audio, utils modules
+- `configs/` — seg.yaml, pacing.yaml, narration.yaml, research.yaml, vision_ai.yaml, presets, youtube configs
+- `data/` — generated outputs (heavier subfolders are gitignored)
+- `docs/` — extra docs; legacy README preserved as `README_LEGACY.md`
 
-### Web Interface- **Audit Logging**: Complete JSONL logs for legal compliance
+## Notable configs
 
-- **`weekly_api.py`** - FastAPI backend for automation control
+- `configs/seg.yaml` — panel segmentation params
+- `configs/pacing.yaml` — OCR-to-seconds tuning
+- `configs/narration.yaml` — banlist + synonym pools for non-repetitive narration
+- `configs/research.yaml` — AI research settings, web whitelist, system prompt
+- `configs/vision_ai.yaml` — visual AI provider/config
 
-- **`ui/weekly.html`** - Professional automation control interface### 📅 Deterministic Scheduling
+## Optional AI story research & interest
 
-- **Calendar Generation**: Precise episode scheduling
+## Highlights engine (new)
 
-## 🎯 Content Output- **Quality Presets**: Professional encoding settings
+Create a ranked bank of cinematic highlight windows and render platform variants.
 
-- **Seeding System**: Consistent, reproducible results
+1) Build highlights (deterministic with optional seed)
 
-**DAILY SHORTS (7x)**- **Multi-mode Processing**: Today, upcoming, or full schedule
-
-- Duration: 45-60 seconds
-
-- Format: 1080x1920 (vertical for #Shorts)### 🏥 Health Monitoring
-
-- Schedule: 9:00 AM daily- **Environment Checks**: Python, FFmpeg, OCR tools validation
-
-- Style: Dramatic hooks and commentary- **Storage Monitoring**: Disk usage and access validation
-
-- **System Diagnostics**: Comprehensive health reporting
-
-**MEDIUM VIDEOS (2-3x)**
-
-- Duration: 4-12 minutes  ## 🔧 Manual Setup (Advanced)
-
-- Format: 1920x1080 (horizontal)
-
-- Schedule: Strategic timing (12:00 PM, 5:00 PM)If you prefer command-line setup:
-
-- Style: Deep analysis and breakdown
-
-### Backend
-
-## 📊 Evidence & Reporting```bash
-
-# Setup Python environment
-
-Every automation run generates:python3 -m venv .venv
-
-- **Week plan JSON** with complete schedulingsource .venv/bin/activate
-
-- **CSV upload report** with video IDs and URLspip install -r requirements.txt
-
-- **Evidence table** showing all scheduled content
-
-- **Automation summary** with completion metrics# Start FastAPI
-
-uvicorn api.main:app --host 0.0.0.0 --port 8787 --reload
-
-## 🔧 Configuration```
-
-
-
-### YouTube Setup### Frontend
-
-```bash```bash
-
-# Add your YouTube API credentialscd frontend
-
-configs/youtube_secrets.jsonnpm install
-
-configs/youtube_credentials.picklenpm run dev -- --port 3000
-
-``````
-
-
-
-### Story Input### Scheduling Tools
-
-```bash```bash
-
-# Simple storyline input# Generate content calendar
-
-python weekly_automation.py "Batman Year One"python scripts/content_calendar.py --plan-slug "your-plan" --output "schedule.csv"
-
-python weekly_automation.py "Watchmen"
-
-python weekly_automation.py "Kingdom Come"# Apply schedule
-
-```python scripts/apply_schedule.py --calendar "schedule.csv" --plan-slug "your-plan" --mode "today"
-
+```bash
+python -m scripts.build_highlights --story "Infinite Crisis" --top-k 100 --seed 4242
 ```
 
-## 🛡️ Robust Fallbacks
+This writes `data/story/<Story>/highlights.json` with items like:
 
-## 📁 Project Structure
+```json
+{
+  "id": "hl_0001",
+  "start": 23,
+  "end": 29,
+  "score": 0.81,
+  "keywords": ["betrayal","battle"],
+  "characters": ["Batman","Wonder Woman"],
+  "rationale": "edge+interest spike with core cast",
+  "confidence": 0.76
+}
+```
 
-- **Missing assets**: Automatic gradient backgrounds
+2) Render variants (vertical + horizontal):
 
-- **YouTube auth issues**: Saves to pending for later upload```
+```bash
+python -m scripts.render_highlights --story "Infinite Crisis" --limit 6 --variants 9x16 16x9
+```
 
-- **Video failures**: Fallback content with proper formatting├── oneclick/
+Outputs per highlight id under `data/outputs/<Story>/highlights/<id>/`:
 
-- **Never stalls**: Always produces schedulable content│   ├── OneClick.app           # 🖱️ Double-click to launch!
+- `<variant>.mp4`, `<variant>.srt`, `<variant>.ssml`, `<variant>.manifest.json`
+- Index written at `data/outputs/<Story>/highlights/index.json`
 
-│   └── OneClick.command       # Bash launcher script
+Notes:
 
-## 📱 Web Interface Features├── api/
+- Narration uses a consistent commentary tone and SSML pacing.
+- Audio is LUFS-normalized; video includes Ken Burns motion and gentle color EQ.
 
-│   ├── routes/
+- Research: `scripts.story_research` → `data/story/<Story>/research.json`
+- Interest: `scripts.build_interest` → `data/story/<Story>/interest.json`
+- Planner flags: `--use-research`, `--use-interest`
 
-- **Real-time logs** of automation progress│   │   ├── health.py         # System health monitoring
+## Notes
 
-- **Status monitoring** for each pipeline stage  │   │   └── plan.py           # Plan creation with policy enforcement
+- CPU-only segmentation and OCR runners; ffmpeg used for final assembly
+- Deterministic hashing and skip-unchanged to protect hardware and time
+- Add Homebrew tesseract to enable OCR on macOS (optional)
 
-- **Evidence tables** with YouTube links│   └── main.py               # FastAPI application
-
-- **One-click automation** from story input to scheduled uploads├── catalog/
-
-│   └── seed/
-
-## 🏗️ Project Structure│       ├── dc.json           # Enhanced DC Comics metadata
-
-│       └── marvel.json       # Enhanced Marvel Comics metadata
-
-```├── scripts/
-
-Youtube_comics/│   ├── content_calendar.py   # Deterministic calendar generation
-
-├── scripts/               # Core automation scripts│   └── apply_schedule.py     # Schedule execution
-
-│   ├── weekly_planner.py     # Story breakdown & scheduling├── configs/
-
-│   ├── script_generator.py   # Commentary generation│   └── presets/
-
-│   ├── video_assembler.py    # Video creation with fallbacks│       └── justice_league.yaml  # Cinematic quality preset
-
-│   ├── youtube_scheduler.py  # Upload & scheduling├── frontend/
-
-│   └── youtube_upload.py     # YouTube API integration│   ├── pages/                # Next.js pages
-
-├── ui/                    # Web interface│   ├── components/           # React components
-
-│   └── weekly.html           # Automation control interface│   └── public/branding/      # App icons and branding
-
-├── data/                  # Generated content└── logs/                     # Application logs
-
-│   ├── plans/                # Week plans (JSON)```
-
-│   ├── scripts/              # Generated scripts & captions
-
-│   ├── outputs/              # Created videos## 🛡️ Legal Compliance
-
-│   └── publish/              # Upload reports & evidence
-
-├── assets/                # Fallback assets & resourcesThis system is designed with strict legal compliance:
-
-├── configs/               # YouTube API & configuration
-
-├── weekly_automation.py   # Master automation script- ❌ **No DRM circumvention** - metadata and commentary approach only
-
-└── weekly_api.py         # Web interface backend- ❌ **No content downloading** - blocks illegal fetching attempts  
-
-```- ✅ **License verification** - requires proof for commercial usage
-
-- ✅ **Transformative use** - commentary mode for fair use
-
-## 🎬 Example Usage- ✅ **Complete audit trails** - JSONL logging for compliance
-
-
-
-```bash## 📊 API Endpoints
-
-# Generate complete weekly automation for Final Crisis
-
-python weekly_automation.py "Final Crisis"- `GET /health` - System health and diagnostics
-
-- `POST /api/plans` - Create project plans with policy enforcement
-
-# Output:- `GET /api/plans` - List all plans
-
-# ✅ Week plan: 10 videos scheduled- `GET /api/catalog/dc` - DC Comics metadata
-
-# ✅ Scripts: Generated with precise timing  - `GET /api/catalog/marvel` - Marvel Comics metadata
-
-# ✅ Videos: Created with proper formats
-
-# ✅ Uploads: Scheduled for YouTube publication## 🎬 Quality Presets
-
-# 📊 Evidence: Complete tracking table
-
-```Professional encoding presets available:
-
-- **Justice League**: Cinematic quality (1080p, high bitrate)
-
-**Built for comic content creators who want reliable, automated weekly YouTube publishing.**- **High Quality**: Standard production settings
-- **Web Optimized**: Balanced quality and file size
-
-## 🚨 Troubleshooting
-
-### Port Conflicts
-If you see "Port already in use" errors:
-1. Close any applications using ports 3000 or 8787
-2. Try again with the OneClick launcher
-
-### Python Issues
-If Python setup fails:
-1. Install Python 3.8+ from [python.org](https://python.org)
-2. Ensure Python is in your PATH
-3. Try running OneClick launcher again
-
-### Frontend Issues
-If the frontend doesn't start:
-1. Install Node.js from [nodejs.org](https://nodejs.org)
-2. Delete `frontend/node_modules` and try again
-
-### Logs and Debugging
-Check these log files for details:
-- `logs/oneclick.log` - Launcher logs
-- `logs/backend.log` - FastAPI logs  
-- `logs/frontend.log` - Next.js logs
-- `logs/schedule_*.jsonl` - Scheduling execution logs
-
-## 🏆 Production Ready
-
-This system is production-ready with:
-- ✅ Comprehensive error handling
-- ✅ Health monitoring and diagnostics
-- ✅ Deterministic behavior with seeding
-- ✅ Professional quality presets
-- ✅ Complete audit trails
-- ✅ Legal compliance framework
-- ✅ One-click deployment
-
----
-
-**🎬 Ready to create amazing comics content? Double-click `oneclick/OneClick.app` and get started!**
+For details on segmentation, see `docs/README_SEGMENT.md`.

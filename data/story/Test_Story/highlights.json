@@ -1,0 +1,30 @@
+{
+  "story": "Test Story",
+  "seed": 123,
+  "highlights": [
+    {
+      "id": "hl_0001",
+      "start": 0,
+      "end": 4,
+      "score": 0.8,
+      "keywords": [
+        "battle"
+      ],
+      "characters": [
+        "Batman"
+      ]
+    },
+    {
+      "id": "hl_0002",
+      "start": 5,
+      "end": 9,
+      "score": 0.6,
+      "keywords": [
+        "reveal"
+      ],
+      "characters": [
+        "Superman"
+      ]
+    }
+  ]
+}

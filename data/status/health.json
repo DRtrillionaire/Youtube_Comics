@@ -1,0 +1,32 @@
+{
+  "timestamp": 1762734168.3527622,
+  "ffmpeg": {
+    "ok": true,
+    "line": "ffmpeg version 8.0 Copyright (c) 2000-2025 the FFmpeg developers"
+  },
+  "ffprobe": {
+    "ok": true,
+    "line": "ffprobe version 8.0 Copyright (c) 2007-2025 the FFmpeg developers"
+  },
+  "counts": {
+    "panels": 252,
+    "outputs": 24
+  },
+  "ingest_queue": {
+    "pending": 0,
+    "errors": 0,
+    "history": 0
+  },
+  "system": {
+    "disk": {
+      "total": 494384795648,
+      "used": 427005005824,
+      "free": 67379789824
+    },
+    "loadavg": {
+      "1m": 4.8798828125,
+      "5m": 4.15283203125,
+      "15m": 3.89697265625
+    }
+  }
+}

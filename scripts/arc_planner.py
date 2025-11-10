@@ -20,6 +20,50 @@ def load_analysis(ws: Path, story: str, kind: str) -> Dict[str, Any]:
     return json.loads(p.read_text())
 
 
+def load_pacing(ws: Path, story: str) -> Dict[str, Any] | None:
+    p = ws / "data" / "story" / story.replace(" ", "_") / "pacing.json"
+    if not p.exists():
+        return None
+    try:
+        return json.loads(p.read_text())
+    except Exception:
+        return None
+
+
+def load_research(ws: Path, story: str) -> Dict[str, Any] | None:
+    p = ws / "data" / "story" / story.replace(" ", "_") / "research.json"
+    if not p.exists():
+        return None
+
+
+def load_interest(ws: Path, story: str) -> List[float] | None:
+    p = ws / "data" / "story" / story.replace(" ", "_") / "interest.json"
+    if not p.exists():
+        return None
+    try:
+        data = json.loads(p.read_text())
+        arr = data.get("interest") or []
+        return [float(x) for x in arr]
+    except Exception:
+        return None
+    try:
+        return json.loads(p.read_text())
+    except Exception:
+        return None
+
+
+def _chunk_from_tone(tone_list: List[str]) -> int:
+    """Derive a suggested panels-per-short from research tone.
+    Keep changes small and safe: 5–7 range.
+    """
+    tones = [t.lower() for t in (tone_list or [])]
+    if any(t in tones for t in ["bold", "heroic", "fast", "action"]):
+        return 5
+    if any(t in tones for t in ["measured", "mysterious", "quiet"]):
+        return 7
+    return 6
+
+
 def build_episodes_by_time(analysis: Dict[str, Any], target_sec: float, max_eps: int | None = None) -> Dict[str, Any]:
     N = int(analysis.get("total_panels", 0))
     read = analysis.get("reading_seconds", [])
@@ -102,6 +146,56 @@ def build_episodes_by_panels(analysis: Dict[str, Any], chunk_panels: int, max_ep
     return {"episodes": episodes, "total_panels": N, "chunk_panels": k}
 
 
+def build_episodes_by_panels_interest(
+    analysis: Dict[str, Any],
+    chunk_panels: int,
+    interest: List[float],
+    max_eps: int | None = None,
+) -> Dict[str, Any]:
+    """Like build_episodes_by_panels, but for each chunk, allow sliding the window forward by up to +1
+    panel if it increases the interest sum. Preserves sequential order and avoids overlap.
+    Requires interest to align with reading_seconds order.
+    """
+    N = int(analysis.get("total_panels", 0))
+    read = analysis.get("reading_seconds", [])
+    arcs = analysis.get("arcs", [])
+    if not read or len(read) != N:
+        read = [2.5] * N
+    k = max(1, int(chunk_panels or 6))
+    episodes: List[Dict[str, Any]] = []
+    start = 0
+    idx = 1
+    while start < N and (max_eps is None or idx <= max_eps):
+        best_start = start
+        base_sum = sum(interest[start:min(N, start + k)]) if interest and len(interest) >= N else 0.0
+        # Candidate forward slide by +1 if valid
+        cand = start + 1
+        if cand + k <= N and interest and len(interest) >= N:
+            cand_sum = sum(interest[cand:cand + k])
+            if cand_sum > base_sum:
+                best_start = cand
+        end = min(N, best_start + k)
+        secs = round(sum(read[best_start:end]), 2)
+        # Label with arc covering majority of the range
+        arc_label = "Story"
+        for a in arcs:
+            a_s = int(a.get("start", 0)); a_e = int(a.get("end", N))
+            ov = max(0, min(end, a_e) - max(best_start, a_s))
+            if ov > 0 and ov >= int(0.5 * (end - best_start)):
+                arc_label = a.get("label") or arc_label
+                break
+        episodes.append({
+            "idx": idx,
+            "start": best_start,
+            "end": end,
+            "seconds": secs,
+            "arc": arc_label,
+        })
+        idx += 1
+        start = end
+    return {"episodes": episodes, "total_panels": N, "chunk_panels": k, "by": "panels+interest"}
+
+
 def build_episodes_by_beats(analysis: Dict[str, Any], beats: Dict[str, Any], target_sec: float, max_eps: int | None = None) -> Dict[str, Any]:
     """Pack episodes along beat boundaries, aiming for target_sec each.
     Falls back to time-based behavior when beats are missing.
@@ -149,27 +243,66 @@ def main():
     ap.add_argument("--target", type=float, default=90.0, help="Target seconds per episode (for time-based planning)")
     ap.add_argument("--chunk-panels", type=int, default=0, help="Panels per episode chunk (recommended for shorts)")
     ap.add_argument("--use-beats", action="store_true", help="Use beats.json to align episodes to semantic boundaries")
+    ap.add_argument("--use-ocr", action="store_true", help="Prefer OCR-derived pacing.json if available")
+    ap.add_argument("--use-interest", action="store_true", help="Use interest.json (if present) to slightly bias short chunks toward higher-interest windows")
+    ap.add_argument("--use-research", action="store_true", help="Use research.json (if present) to annotate plan and tune short chunking")
     ap.add_argument("--max_eps", type=int, default=0, help="Max episodes (0 = no cap)")
     args = ap.parse_args()
     ws = Path.cwd()
     analysis = load_analysis(ws, args.story, args.kind)
+    research = load_research(ws, args.story) if args.use_research else None
+    interest = load_interest(ws, args.story) if args.use_interest else None
+    # Optionally override reading_seconds from OCR pacing
+    if args.use_ocr:
+        pacing = load_pacing(ws, args.story)
+        if pacing and pacing.get("reading_seconds"):
+            rs = [float(x) for x in pacing.get("reading_seconds", [])]
+            if rs:
+                analysis = dict(analysis)
+                analysis["reading_seconds"] = rs
     # Planner selection order: beats > chunked-panels (shorts) > time-based
     beats_path = ws / "data" / "story" / args.story.replace(" ", "_") / "beats.json"
     if args.use_beats and beats_path.exists():
         beats = json.loads(beats_path.read_text())
         plan = build_episodes_by_beats(analysis, beats, args.target, None if args.max_eps == 0 else args.max_eps)
+        if args.use_ocr:
+            plan["pacing"] = "ocr"
     else:
         # Prefer chunking by panels for shorts when specified or via env
         short_panels_env = int(os.environ.get("YTC_SHORT_PANELS", "0") or 0)
-        use_chunks = (args.kind == "short") and (args.chunk_panels > 0 or short_panels_env > 0)
+        # If research is enabled and kind==short, allow it to suggest chunk size when none specified
+        suggested_chunks = 0
+        if args.use_research and research and args.kind == "short" and args.chunk_panels == 0 and short_panels_env == 0:
+            suggested_chunks = _chunk_from_tone(list(research.get("tone", [])))
+        use_chunks = (args.kind == "short") and (args.chunk_panels > 0 or short_panels_env > 0 or suggested_chunks > 0)
         if use_chunks:
-            plan = build_episodes_by_panels(
-                analysis,
-                args.chunk_panels if args.chunk_panels > 0 else short_panels_env,
-                None if args.max_eps == 0 else args.max_eps,
-            )
+            k = (args.chunk_panels if args.chunk_panels > 0 else (short_panels_env if short_panels_env > 0 else suggested_chunks))
+            if args.use_interest and interest and analysis.get("reading_seconds") and len(interest) == len(analysis.get("reading_seconds", [])):
+                plan = build_episodes_by_panels_interest(
+                    analysis,
+                    k,
+                    interest,
+                    None if args.max_eps == 0 else args.max_eps,
+                )
+            else:
+                plan = build_episodes_by_panels(
+                    analysis,
+                    k,
+                    None if args.max_eps == 0 else args.max_eps,
+                )
         else:
             plan = build_episodes_by_time(analysis, args.target, None if args.max_eps == 0 else args.max_eps)
+        if args.use_ocr:
+            plan["pacing"] = "ocr"
+    # Annotate plan with research summary if available
+    if args.use_research and research:
+        plan.setdefault("metadata", {})
+        plan["metadata"]["research"] = {
+            "premise": research.get("premise", ""),
+            "tone": research.get("tone", []),
+            "themes": research.get("themes", []),
+            "keywords": research.get("keywords", []),
+        }
     out_dir = ws / "data" / "arc" / args.story.replace(" ", "_") / args.kind
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / "plan.json"

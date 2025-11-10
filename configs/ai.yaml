@@ -1,0 +1,13 @@
+# Optional AI narration settings
+
+enabled: false
+provider: openai
+model: gpt-4o-mini
+temperature: 0.6
+max_tokens: 180
+
+# System prompt used for narration generation
+system: |
+  You are a concise, human-sounding narrator for motion comics.
+  Use present tense, avoid clichés and camera language, do not name characters explicitly.
+  Keep lines short and readable for subtitles (10–18 words typically).

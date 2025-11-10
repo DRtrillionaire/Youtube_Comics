@@ -11,6 +11,37 @@ from typing import Dict, Any, List, Optional
 from pathlib import Path
 import os
 from .scene_narrator import describe_beats
+import hashlib
+import re
+
+from services.utils.io import read_yaml
+
+
+def _load_style() -> Dict[str, Any]:
+    cfg_path = Path("configs/narration.yaml")
+    if cfg_path.exists():
+        try:
+            return read_yaml(cfg_path) or {}
+        except Exception:
+            return {}
+    return {}
+
+
+_STYLE = _load_style()
+
+def _hash_pick(items: List[str], salt: str) -> str:
+    if not items:
+        return ""
+    h = hashlib.sha256(salt.encode("utf-8")).digest()
+    return items[h[0] % len(items)]
+
+def _ban(line: str) -> str:
+    banned = [s.lower() for s in _STYLE.get("banned", [])]
+    low = line.lower()
+    if any(b in low for b in banned):
+        # Minimal neutral fallback
+        return "This moment sets the tone."
+    return line
 
 
 def _prioritized_chars(all_chars: List[str], limit: int = 5) -> List[str]:
@@ -67,7 +98,15 @@ def _load_story_blurb(analysis: Dict[str, Any]) -> str:
     story = analysis.get("story", "The Story")
     ws = Path.cwd()
     blurb_file = ws / "data" / "story" / story.replace(" ", "_") / "blurb.txt"
+    research_file = ws / "data" / "story" / story.replace(" ", "_") / "research.json"
     try:
+        # Prefer AI research (premise) if available
+        if research_file.exists():
+            import json
+            data = json.loads(research_file.read_text(encoding="utf-8"))
+            premise = str(data.get("premise", "")).strip()
+            if premise:
+                return premise
         if blurb_file.exists():
             text = blurb_file.read_text(encoding="utf-8").strip()
             if text:
@@ -81,9 +120,10 @@ def _load_story_blurb(analysis: Dict[str, Any]) -> str:
             "A universe-spanning catastrophe fractures alliances and forces heroes and villains alike to confront the cost of saving their world. "
             "Trust is fragile, motives clash, and every choice reshapes the fate of countless lives."
         )
+    # Avoid overused 'tension' phrasing by default
     return (
-        "A turning point draws powerful figures onto a collision course. Tensions rise, secrets surface, "
-        "and the stakes grow with each hard choice."
+        "A turning point draws powerful figures onto a collision course. Pressure mounts, secrets surface, "
+        "and every choice carries weight."
     )
 
 
@@ -93,16 +133,19 @@ def episode_opening(analysis: Dict[str, Any]) -> str:
     brief = (os.environ.get("YTC_EP_INTRO_BRIEF", "0") == "1")
     blurb = _load_story_blurb(analysis)
     featured = _list_chars(chars, 5)
+    # Style-driven leads
+    ep_leads = _STYLE.get("ep_leads", ["Welcome to", "We step into", "This is"]) 
+    lead = _hash_pick(ep_leads, f"lead:{story}") or "Welcome to"
     if brief:
         # 1–2 concise lines, but with clearer premise and a broader cast
-        return (
-            f"{story}. {blurb} Lead players include {featured}."
-        )
+        line = f"{story}. {blurb} Lead players include {featured}."
+        return _ban(line)
     # Fuller opener with premise, stakes, and cast — no panel/page talk
-    return (
-        f"Welcome to {story}. {blurb} "
+    line = (
+        f"{lead} {story}. {blurb} "
         f"At the heart of it are {featured}, each facing impossible decisions with consequences that echo far beyond themselves."
     )
+    return _ban(line)
 
 
 def previously_on(prev_summary: str) -> str:
@@ -110,9 +153,11 @@ def previously_on(prev_summary: str) -> str:
         return ""
     brief = (os.environ.get("YTC_EP_INTRO_BRIEF", "0") == "1")
     text = prev_summary.strip()
+    prev_leads = _STYLE.get("previously_leads", ["Previously", "Before this moment", "Last time"]) 
+    lead = _hash_pick(prev_leads, f"prev:{len(text)}") or "Previously"
     if brief:
-        return f"Previously: {text.split('—')[0]}..."
-    return f"Previously: {text}"
+        return _ban(f"{lead}: {text.split('—')[0]}...")
+    return _ban(f"{lead}: {text}")
 
 
 def episode_summary(story: str, arc: str, start: int, end: int) -> str:
@@ -120,10 +165,12 @@ def episode_summary(story: str, arc: str, start: int, end: int) -> str:
     For deeper beat-calls we'd need OCR/script parsing.
     """
     arc_word = arc if arc else "the story"
-    return (
-        f"This chapter pushes deeper into {arc_word.lower()}, as tensions escalate and options close. "
-        f"All paths carry a price."
-    )
+    verbs = _STYLE.get("summary_verbs", ["moves further through", "drives forward in", "pushes deeper into"]) 
+    stakes = _STYLE.get("stakes_terms", ["pressure and cost"]) 
+    v = _hash_pick(verbs, f"sum:{story}:{arc}:{start}:{end}") or "moves further through"
+    st = _hash_pick(stakes, f"stk:{story}:{arc}") or "pressure and cost"
+    line = f"This chapter {v} {arc_word.lower()}, as options narrow. Every choice carries {st}."
+    return _ban(line)
 
 
 def _join_sentences(parts: List[str]) -> str:
@@ -158,5 +205,14 @@ def narrate_episode(
     # Subsequent episodes: a human, not robotic, callback plus forward-looking summary, then beat lines
     prev = previously_on(prev_ep_summary)
     summ = episode_summary(story, arc, start, end)
-    core = _join_sentences([prev, summ]) if prev else summ
+    # Avoid repeating essentially the same sentence twice between 'Previously' and current summary
+    def _norm(t: str) -> List[str]:
+        return re.findall(r"\w+", t.lower())
+    if prev:
+        a = set(_norm(prev))
+        b = set(_norm(summ))
+        sim = (len(a & b) / float(max(1, len(a | b)))) if (a or b) else 0.0
+        core = prev if sim >= 0.6 else _join_sentences([prev, summ])
+    else:
+        core = summ
     return _join_sentences([core] + lines)

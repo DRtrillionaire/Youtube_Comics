@@ -45,5 +45,6 @@
   ],
   "total_panels": 120,
   "by": "beats",
-  "target_sec": 15.0
+  "target_sec": 15.0,
+  "pacing": "ocr"
 }

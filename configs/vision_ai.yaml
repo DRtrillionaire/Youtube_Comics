@@ -1,0 +1,14 @@
+# Optional visual AI understanding (multimodal)
+
+enabled: false
+provider: openai # openai | gemini
+model: gpt-4o-mini
+max_tokens: 300
+temperature: 0.2
+
+system: |
+  Analyze comic panels and return concise JSON with:
+  - tags: 3–6 nouns/verbs present in the image
+  - mood: 1–2 words
+  - actions: 2–4 present-tense phrases
+  - legibility: number 0–1 indicating how easily text/art reads at a glance

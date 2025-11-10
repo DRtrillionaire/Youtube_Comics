@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Highlights Curation</title>
+<style>
+ body { font-family: system-ui, Arial, sans-serif; margin: 0; background:#111; color:#eee; }
+ header { padding: 12px 20px; background:#222; display:flex; align-items:center; gap:16px; }
+ h1 { font-size: 1.2rem; margin:0; }
+ main { padding: 16px; }
+ .filters { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+ input, select { background:#1c1c1c; border:1px solid #444; color:#eee; padding:6px 8px; border-radius:4px; }
+ button { background:#3a5; color:#fff; border:none; padding:6px 10px; border-radius:4px; cursor:pointer; }
+ button:hover { background:#4b6; }
+ .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap:14px; }
+ .card { background:#1a1a1a; border:1px solid #333; border-radius:8px; padding:10px; display:flex; flex-direction:column; gap:6px; }
+ .id { font-weight:600; font-size:0.85rem; letter-spacing:0.5px; color:#8af; }
+ .score { font-size:0.75rem; color:#ccc; }
+ .chars, .keywords { font-size:0.7rem; color:#aaa; }
+ .actions { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; align-items:center; }
+ .actions button { font-size:0.7rem; padding:4px 8px; background:#284; }
+ .actions button.secondary { background:#444; }
+ .empty { opacity:0.6; font-style:italic; }
+ footer { padding:12px 20px; font-size:0.7rem; color:#666; }
+ video { width:100%; max-height:320px; border-radius:6px; outline:1px solid #333; }
+ .queued { background:#2a2a2a !important; color:#aaa !important; cursor:default !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Highlights Curation</h1>
+  <input id="story" placeholder="Story (e.g. Infinite Crisis)" value="Infinite Crisis" />
+  <input id="character" placeholder="Filter by character" />
+  <input id="keyword" placeholder="Filter by keyword" />
+  <label>Variant
+    <select id="variant">
+      <option value="9x16" selected>9x16</option>
+      <option value="16x9">16x9</option>
+    </select>
+  </label>
+  <button onclick="loadHighlights()">Load</button>
+</header>
+<main>
+  <div class="grid" id="grid"></div>
+  <div id="status"></div>
+</main>
+<footer>
+  Deterministic highlight windows. Seed & scoring baked into highlights.json.
+</footer>
+<script>
+let queuedMap = new Set(); // key: `${id}:${variant}`
+
+async function fetchQueued(story){
+  try{
+    const res = await fetch(`/api/publish/queue?story=${encodeURIComponent(story)}&kind=highlight&status=queued`);
+    if(!res.ok) return;
+    const data = await res.json();
+    queuedMap = new Set((data.items||[]).map(i => `${i.id}:${i.variant||'9x16'}`));
+  }catch(e){ /* ignore */ }
+}
+
+async function loadHighlights(){
+  const s = document.getElementById('story').value.trim();
+  const c = document.getElementById('character').value.trim();
+  const k = document.getElementById('keyword').value.trim();
+  if(!s){ alert('Enter story'); return; }
+  const params = new URLSearchParams({ story: s });
+  if(c) params.append('character', c);
+  if(k) params.append('keyword', k);
+  document.getElementById('status').textContent = 'Loading...';
+  await fetchQueued(s);
+  try {
+    const res = await fetch(`/api/highlights?${params.toString()}`);
+    if(!res.ok){ throw new Error('Request failed'); }
+    const data = await res.json();
+    renderGrid(s, data.items || []);
+    document.getElementById('status').textContent = `Loaded ${data.count} items.`;
+  } catch(e){
+    document.getElementById('status').textContent = 'Error loading highlights';
+  }
+}
+
+function renderGrid(story, items){
+  const g = document.getElementById('grid');
+  g.innerHTML='';
+  if(!items.length){
+    g.innerHTML = '<div class="empty">No highlights match filters.</div>';
+    return;
+  }
+  const variantSel = document.getElementById('variant');
+  for(const h of items){
+    const el = document.createElement('div');
+    el.className='card';
+    const vidId = `vid_${h.id}`;
+    const currentVariant = variantSel.value || '9x16';
+    const isQueued = queuedMap.has(`${h.id}:${currentVariant}`);
+    el.innerHTML = `
+      <div class='id'>${h.id}</div>
+      <div class='score'>Score: ${h.score} | Panels ${h.start+1}-${h.end}</div>
+      <div class='chars'>Cast: ${(h.characters||[]).join(', ')||'—'}</div>
+      <div class='keywords'>Keywords: ${(h.keywords||[]).join(', ')||'—'}</div>
+      <div class='actions'>
+        <button id="btn_${h.id}" class="${isQueued ? 'queued' : ''}" ${isQueued ? 'disabled' : ''} title="Queue for publish">${isQueued ? 'Queued' : 'Select'}</button>
+        <button class='secondary' onclick='previewHighlight("${story}","${h.id}")'>Preview</button>
+      </div>
+      <div id="wrap_${vidId}"></div>
+    `;
+    g.appendChild(el);
+    const selBtn = el.querySelector(`#btn_${h.id}`);
+    selBtn.addEventListener('click', async () => {
+      const variant = document.getElementById('variant').value || '9x16';
+      try{
+        selBtn.disabled = true; selBtn.textContent = 'Queuing…';
+        const res = await fetch('/api/highlights/queue', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({story, id: h.id, variant})
+        });
+        if(res.ok){ selBtn.textContent = 'Queued'; selBtn.classList.add('queued'); queuedMap.add(`${h.id}:${variant}`); }
+        else { selBtn.disabled = false; selBtn.textContent = 'Select'; alert('Failed to queue'); }
+      }catch(e){ selBtn.disabled = false; selBtn.textContent = 'Select'; }
+    });
+  }
+}
+
+function previewHighlight(story, hid){
+  const variant = document.getElementById('variant').value || '9x16';
+  const mp4 = `/data/outputs/${encodeURIComponent(story.replace(/ /g,'_'))}/highlights/${hid}/${variant}.mp4`;
+  const vidId = `vid_${hid}`;
+  const wrap = document.getElementById(`wrap_${vidId}`);
+  if(!wrap) return;
+  if(wrap.dataset.active === '1') { wrap.innerHTML=''; wrap.dataset.active='0'; return; }
+  wrap.innerHTML = `<video controls playsinline src="${mp4}"></video>`;
+  wrap.dataset.active = '1';
+}
+
+loadHighlights();
+</script>
+</body>
+</html>

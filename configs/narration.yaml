@@ -1,0 +1,121 @@
+# Narration style configuration to reduce repetitive phrasing
+# Safe defaults; you can tweak these lists to influence tone.
+
+banned:
+  - tension builds
+  - tensions escalate
+  - rising stakes
+  - we move through
+  - the camera
+  - previously on
+
+panel_intro:
+  - We open on
+  - This moment lands
+  - The page draws us
+  - Here, we settle
+
+panel_motion:
+  - frames easing from cut to cut
+  - clean transitions that let the ink breathe
+  - steady motion that keeps the eye tracking
+  - edits that hold just enough to read
+
+mood_tense:
+  - low light and weight in the lines
+  - close contrast and quiet pressure
+
+mood_mysterious:
+  - soft contrast and quiet space
+  - shapes held back from full reveal
+
+mood_heroic:
+  - bright color and confident strokes
+  - high light with strong silhouettes
+
+mood_calm:
+  - measured pacing and open panels
+  - room between beats
+
+beat_leads:
+  - We slide in
+  - The frame settles
+  - We ease across
+  - A quick shift
+  - We hold for a breath
+
+focus_close:
+  - on faces and motive
+  - tight on reaction
+  - on eyes and a set jaw
+  - micro-expressions and breath
+  - hands tightening in frame
+
+focus_wide:
+  - over wide inks and motion
+  - framing the space
+  - the city lines and scale
+  - negative space holding silence
+  - figures set against open sky
+
+mood_bits_tense:
+  - with quiet pressure
+  - in low light
+  - with breath held between lines
+  - edges sharp, space compressed
+
+mood_bits_muted:
+  - with softened contrast
+  - kept restrained
+  - in hushed tones of grey
+  - lines that hang and wait
+
+mood_bits_bold:
+  - with color hitting hard
+  - lines punching through
+  - bright shapes cutting forward
+  - silhouettes carrying weight
+
+mood_bits_measured:
+  - with lines breathing
+  - room to read
+  - space to land each word
+  - gentle holds before the turn
+
+pace_quick:
+  - before the cut
+  - then we snap
+  - quick and clean
+  - we break fast to the next
+
+pace_steady:
+  - long enough to land
+  - we let it sit
+  - we hold to let it read
+  - the beat extends a breath
+
+# Episode-level variety
+ep_leads:
+  - Welcome to
+  - We step into
+  - This is
+
+ep_orients:
+  - We begin with a clear premise and room to read.
+  - Motives sit just under the surface as we ease in.
+  - The first moments set tone and direction.
+
+previously_leads:
+  - Previously
+  - Before this moment
+  - Last time
+
+summary_verbs:
+  - moves further through
+  - drives forward in
+  - pushes deeper into
+
+stakes_terms:
+  - pressure and cost
+  - consequence and weight
+  - choices that carry a price

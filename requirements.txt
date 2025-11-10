@@ -53,3 +53,14 @@ pdf2image>=1.16,<2
 
 # File system watching for auto-ingest and monitoring
 watchdog>=4.0,<5
+
+# CV and OCR (segmentation)
+opencv-python-headless>=4.9,<5
+numpy>=1.26,<2
+pytesseract>=0.3.10,<1
+scikit-learn>=1.5,<2
+
+# Optional observability
+opentelemetry-api>=1.24,<2  # optional
+opentelemetry-sdk>=1.24,<2  # optional
+opentelemetry-instrumentation-fastapi>=0.50,<1  # optional

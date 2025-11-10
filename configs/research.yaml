@@ -1,0 +1,20 @@
+# Optional AI story research settings
+
+enabled: false
+provider: openai
+model: gpt-4o-mini
+temperature: 0.4
+max_tokens: 900
+
+# Web access is off by default; set to true only if you agree
+# to fetch short snippets from whitelisted domains.
+allow_web: false
+sources_whitelist:
+  - wikipedia.org
+  - dc.com
+  - marvel.com
+
+system: |
+  You are a careful story analyst. Build a spoiler-safe story bible to guide motion comic videos.
+  Use concise paraphrasing; do not copy text verbatim from sources.
+  Avoid spoilers beyond early chapters. Prefer high-level arcs, themes, roles, and tone.

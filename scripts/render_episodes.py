@@ -19,6 +19,7 @@ from scripts.tts_local import synthesize_tts
 from scripts.captions import save_srt
 from scripts.episodic_narrator import narrate_episode, episode_summary
 from scripts.thumbnails import generate_thumbnail_from_panels
+from services.utils.io import read_yaml
 
 
 def load_analysis(ws: Path, story: str, kind: str) -> Dict[str, Any]:
@@ -33,6 +34,16 @@ def load_plan(ws: Path, story: str, kind: str) -> Dict[str, Any]:
     if not p.exists():
         raise SystemExit(f"No arc plan found at {p}; run arc_planner first.")
     return json.loads(p.read_text())
+
+
+def load_pacing(ws: Path, story: str) -> Dict[str, Any] | None:
+    p = ws / "data" / "story" / story.replace(" ", "_") / "pacing.json"
+    if not p.exists():
+        return None
+    try:
+        return json.loads(p.read_text())
+    except Exception:
+        return None
 
 
 def panels_for_range(ws: Path, story: str, kind: str, start: int, end: int) -> List[Path]:
@@ -79,7 +90,14 @@ def main():
     out_dir = ws / "data" / "outputs" / story.replace(" ", "_") / kind / "episodes"
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    read_secs = analysis.get("reading_seconds", [])
+    # Prefer OCR pacing if available (can toggle off by env YTC_USE_PACING=0)
+    use_pacing = os.environ.get("YTC_USE_PACING", "1") != "0"
+    read_secs = []
+    pacing = load_pacing(ws, story) if use_pacing else None
+    if pacing and pacing.get("reading_seconds"):
+        read_secs = [float(x) for x in pacing.get("reading_seconds", [])]
+    else:
+        read_secs = analysis.get("reading_seconds", [])
     items: List[Dict[str, Any]] = []
 
     prev_summary_text: str = ""
@@ -94,6 +112,9 @@ def main():
         pdurs: Optional[List[float]] = None
         if read_secs and len(read_secs) >= end:
             pdurs = [float(max(1.8, read_secs[i])) for i in range(start, end)]
+        # If we selected a trimmed subset of panels (e.g., ep1 intro), align durations length
+        if pdurs is not None and len(pdurs) != len(panels):
+            pdurs = pdurs[:len(panels)]
         # Narration with continuity and visual beat alignment
         script_text = narrate_episode(analysis, ep, prev_summary_text, panels=panels, kind=kind)
         prev_summary_text = episode_summary(analysis.get("story", story), str(ep.get("arc") or "Story"), start, end)
@@ -113,10 +134,31 @@ def main():
         # Prosody and voice tuning via env (fallbacks chosen for human tone)
         tts_voice = os.environ.get("YTC_TTS_VOICE", "en-US-GuyNeural")
         tts_rate = os.environ.get("YTC_TTS_RATE", "-5%")
+        # Slightly slower default for short episode 1 openers for readability
+        if kind == "short" and idx == 1 and tts_rate == "-5%":
+            tts_rate = "-10%"
         tts_pitch = os.environ.get("YTC_TTS_PITCH", None)
+        # Persist SSML and manifest deterministically
+        manifest_dir = out_dir
+        ssml_path = manifest_dir / f"{base}.ssml"
+        try:
+            ssml_path.write_text(script_for_tts, encoding="utf-8")
+        except Exception:
+            pass
         tts_info = synthesize_tts(script_for_tts, str(audio_path), voice=tts_voice, rate=tts_rate, pitch=tts_pitch)
         # For intro with fewer pages, allow a slightly shorter or equal target; readability scaling will stretch per-panel
         total_target = float(ep.get("seconds", sum(pdurs) if pdurs else (90.0 if kind == 'short' else 6*60.0)))
+        # Enforce a minimum short duration to avoid too-snappy intros after panel trims
+        if kind == "short":
+            min_short = float(os.environ.get("YTC_MIN_SHORT_SEC", "12.0"))
+            if total_target < min_short:
+                total_target = min_short
+        # If explicit per-panel durations are provided, scale them to hit total_target
+        if pdurs is not None and len(pdurs) == len(panels):
+            s_pd = sum(pdurs) or 1.0
+            if abs(total_target - s_pd) / s_pd > 0.02:  # allow small drift
+                k = total_target / s_pd
+                pdurs = [max(1.0, d * k) for d in pdurs]
         cap_file, _ = save_srt(script_text, str(cap_path), float(tts_info.get("seconds", total_target)))
         # Render with readability-aware durations
         final_mp4 = out_dir / f"{base}.mp4"
@@ -136,7 +178,7 @@ def main():
         title_meta = f"{story}: Episode {idx} — {str(ep.get('arc') or 'Story')}"
         desc_meta = prev_summary_text + "\n\n" + script_text
         tags_meta = [story, "motion comic", "episodic", kind]
-        items.append({
+        item = {
             "idx": idx,
             "start": start,
             "end": end,
@@ -148,7 +190,34 @@ def main():
             "title": title_meta,
             "description": desc_meta,
             "tags": tags_meta,
-        })
+            "audio": str(audio_path),
+            "captions": str(cap_file) if cap_file else None,
+            "ssml": str(ssml_path),
+            "tts": {"voice": tts_voice, "rate": tts_rate, "pitch": tts_pitch},
+        }
+        items.append(item)
+        # Write per-episode manifest JSON for determinism and audit
+        try:
+            man_path = manifest_dir / f"{base}.manifest.json"
+            man = {
+                "story": story,
+                "kind": kind,
+                "episode": ep,
+                "panels": [str(p) for p in panels],
+                "durations": pdurs,
+                "narration": script_text,
+                "ssml_file": str(ssml_path),
+                "tts": item["tts"],
+                "env": {
+                    "YTC_USE_PACING": os.environ.get("YTC_USE_PACING", "1"),
+                    "YTC_TTS_SSML": os.environ.get("YTC_TTS_SSML", "0"),
+                    "YTC_TTS_VOICE": tts_voice,
+                    "YTC_SEED": os.environ.get("YTC_SEED", ""),
+                },
+            }
+            (man_path).write_text(json.dumps(man, indent=2), encoding="utf-8")
+        except Exception:
+            pass
 
     # Save index json/csv
     out_json = out_dir / "index.json"

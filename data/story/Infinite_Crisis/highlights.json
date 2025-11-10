@@ -1,0 +1,157 @@
+{
+  "story": "Infinite Crisis",
+  "seed": 4242,
+  "highlights": [
+    {
+      "id": "hl_0001",
+      "start": 82,
+      "end": 88,
+      "score": 1.0,
+      "keywords": [],
+      "characters": [
+        "Batman",
+        "Flash",
+        "Wonder Woman"
+      ],
+      "rationale": "edge+interest spike with core cast",
+      "confidence": 1.0,
+      "preview_thumb": null
+    },
+    {
+      "id": "hl_0002",
+      "start": 71,
+      "end": 77,
+      "score": 0.565,
+      "keywords": [],
+      "characters": [
+        "Darkseid",
+        "Green Lantern",
+        "Lex Luthor"
+      ],
+      "rationale": "edge+interest spike with core cast",
+      "confidence": 0.826,
+      "preview_thumb": null
+    },
+    {
+      "id": "hl_0003",
+      "start": 6,
+      "end": 12,
+      "score": 0.507,
+      "keywords": [],
+      "characters": [
+        "Batman",
+        "Flash",
+        "Superman"
+      ],
+      "rationale": "edge+interest spike with core cast",
+      "confidence": 0.803,
+      "preview_thumb": null
+    },
+    {
+      "id": "hl_0004",
+      "start": 39,
+      "end": 45,
+      "score": 0.506,
+      "keywords": [],
+      "characters": [
+        "Martian Manhunter",
+        "Green Lantern",
+        "Wonder Woman"
+      ],
+      "rationale": "edge+interest spike with core cast",
+      "confidence": 0.802,
+      "preview_thumb": null
+    },
+    {
+      "id": "hl_0005",
+      "start": 0,
+      "end": 6,
+      "score": 0.0,
+      "keywords": [],
+      "characters": [
+        "Flash",
+        "Green Arrow",
+        "Shazam"
+      ],
+      "rationale": "edge+interest spike with core cast",
+      "confidence": 0.6,
+      "preview_thumb": null
+    },
+    {
+      "id": "hl_0006",
+      "start": 12,
+      "end": 18,
+      "score": 0.0,
+      "keywords": [],
+      "characters": [
+        "Shazam",
+        "Superman",
+        "Darkseid"
+      ],
+      "rationale": "edge+interest spike with core cast",
+      "confidence": 0.6,
+      "preview_thumb": null
+    },
+    {
+      "id": "hl_0007",
+      "start": 18,
+      "end": 24,
+      "score": 0.0,
+      "keywords": [],
+      "characters": [
+        "Superman",
+        "Shazam",
+        "Darkseid"
+      ],
+      "rationale": "edge+interest spike with core cast",
+      "confidence": 0.6,
+      "preview_thumb": null
+    },
+    {
+      "id": "hl_0008",
+      "start": 24,
+      "end": 30,
+      "score": 0.0,
+      "keywords": [],
+      "characters": [
+        "Shazam",
+        "Martian Manhunter",
+        "Green Lantern"
+      ],
+      "rationale": "edge+interest spike with core cast",
+      "confidence": 0.6,
+      "preview_thumb": null
+    },
+    {
+      "id": "hl_0009",
+      "start": 30,
+      "end": 36,
+      "score": 0.0,
+      "keywords": [],
+      "characters": [
+        "Superboy",
+        "Superman",
+        "Wonder Woman"
+      ],
+      "rationale": "edge+interest spike with core cast",
+      "confidence": 0.6,
+      "preview_thumb": null
+    },
+    {
+      "id": "hl_0010",
+      "start": 45,
+      "end": 51,
+      "score": 0.0,
+      "keywords": [],
+      "characters": [
+        "Batman",
+        "Wonder Woman",
+        "Martian Manhunter"
+      ],
+      "rationale": "edge+interest spike with core cast",
+      "confidence": 0.6,
+      "preview_thumb": null
+    }
+  ],
+  "total_panels": 120
+}

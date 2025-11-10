@@ -26,8 +26,14 @@ data/audio/
 data/music/
 data/sfx/
 data/thumbs/
+data/thumbnails/
+data/captions/
+data/review/
+data/moments/
+data/ocr/
 temp/
 useable comics/
+data/ocr/
 
 # Environment files
 .env

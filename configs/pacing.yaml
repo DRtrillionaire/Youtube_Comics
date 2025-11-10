@@ -1,0 +1,5 @@
+cps: 13.0           # characters per second reading rate
+min_sec: 1.8        # minimum panel duration seconds
+max_sec: 6.0        # maximum panel duration seconds
+per_line_bonus: 0.25  # extra seconds per additional line beyond the first
+whitespace_weight: 0.2 # weight bonus for whitespace/newlines relative to chars
