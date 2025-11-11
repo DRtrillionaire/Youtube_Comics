@@ -46,7 +46,26 @@ def _select_panels(ws: Path, story: str, start: int, end: int) -> List[Path]:
     root = ws / "data" / "panels" / story.replace(" ", "_") / "short"
     allp = sorted(root.glob("panel_*.png"))
     end = min(len(allp), max(start + 1, end))
-    return allp[start:end]
+    sel = allp[start:end]
+    # Dedupe by perceptual hash and top-up from remainder
+    try:
+        unique = WeeklyVideoAssembler.dedupe_panels_by_hash(sel, distance_threshold=8)
+    except Exception:
+        unique = sel
+    if len(unique) < len(sel):
+        used = set(p.as_posix() for p in unique)
+        for cand in allp[end:]:
+            if cand.as_posix() in used:
+                continue
+            trial = unique + [cand]
+            try:
+                unique = WeeklyVideoAssembler.dedupe_panels_by_hash(trial, distance_threshold=8)
+            except Exception:
+                unique = trial
+            used = set(p.as_posix() for p in unique)
+            if len(unique) >= len(sel):
+                break
+    return unique
 
 
 def render_one(ws: Path, story: str, item: Dict[str, Any], variant: str) -> Dict[str, Any]:
@@ -79,7 +98,24 @@ def render_one(ws: Path, story: str, item: Dict[str, Any], variant: str) -> Dict
     out_mp4 = base_dir / f"{variant}.mp4"
     # Render with readability normalization; duration ~12-18s depending on score
     base_sec = 12.0 + (6.0 * max(0.0, min(1.0, score)))
-    ok, tail = asm.render_from_panels(panels, spec, base_sec, Path(cap_file) if cap_file else None, audio_path if audio_path.exists() else None, out_mp4, panel_durations=None, readability=True)
+    # Hook overlay: show a bold opener in the first few seconds
+    opener = nar.split(".")[0].strip() if nar else ""
+    prev_hook = os.environ.get("YTC_HOOK_TEXT")
+    prev_hook_sec = os.environ.get("YTC_HOOK_SEC")
+    try:
+        if opener:
+            os.environ["YTC_HOOK_TEXT"] = opener
+            os.environ["YTC_HOOK_SEC"] = os.environ.get("YTC_HOOK_SEC") or "3"
+        ok, tail = asm.render_from_panels(panels, spec, base_sec, Path(cap_file) if cap_file else None, audio_path if audio_path.exists() else None, out_mp4, panel_durations=None, readability=True)
+    finally:
+        if prev_hook is None:
+            os.environ.pop("YTC_HOOK_TEXT", None)
+        else:
+            os.environ["YTC_HOOK_TEXT"] = prev_hook
+        if prev_hook_sec is None:
+            os.environ.pop("YTC_HOOK_SEC", None)
+        else:
+            os.environ["YTC_HOOK_SEC"] = prev_hook_sec
     # Optional probe for video info (best-effort)
     vinfo = {}
     try:

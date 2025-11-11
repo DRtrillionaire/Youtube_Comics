@@ -15,6 +15,7 @@ import shutil
 from loguru import logger
 from PIL import Image, ImageDraw, ImageFont, ImageStat, ImageFilter
 from scripts.resource_limiter import limiter, safe_ffmpeg_threads
+from math import copysign
 
 @dataclass
 class VideoSpec:
@@ -271,6 +272,50 @@ class WeeklyVideoAssembler:
             return panels[:min_panels]
         # If not enough panels exist yet, just return whatever is available (may be empty)
         return panels[:min_panels]
+
+    @staticmethod
+    def _ahash(img_path: Path) -> int:
+        """Compute a simple average-hash (aHash) for perceptual similarity."""
+        try:
+            im = Image.open(img_path).convert("L").resize((8, 8))
+            raw_vals = []
+            for y in range(8):
+                for x in range(8):
+                    val = im.getpixel((x, y))
+                    if isinstance(val, tuple):
+                        # take first channel
+                        raw_vals.append(val[0] if val and isinstance(val[0], (int, float)) else 0)
+                    elif isinstance(val, (int, float)):
+                        raw_vals.append(val)
+                    else:
+                        raw_vals.append(0)
+            px = [float(v) for v in raw_vals]
+            avg = sum(px) / float(len(px))
+            bits = 0
+            for i, v in enumerate(px):
+                bits |= (1 if v >= avg else 0) << i
+            return bits
+        except Exception:
+            return 0
+
+    @staticmethod
+    def _hamming(a: int, b: int) -> int:
+        return bin(a ^ b).count("1")
+
+    @classmethod
+    def dedupe_panels_by_hash(cls, panels: List[Path], distance_threshold: int = 8) -> List[Path]:
+        out: List[Path] = []
+        hashes: List[int] = []
+        for p in panels:
+            h = cls._ahash(p)
+            if not hashes:
+                out.append(p)
+                hashes.append(h)
+                continue
+            if all(cls._hamming(h, prev) > distance_threshold for prev in hashes):
+                out.append(p)
+                hashes.append(h)
+        return out
 
     def select_panels(self, story: str, kind: str, title: str, beat_text: str, min_panels: int) -> List[Path]:
         """Public helper to choose panels for rendering using the same logic as internal selection."""
@@ -1034,6 +1079,23 @@ class WeeklyVideoAssembler:
                 log_tail = "\n".join(res.stderr.splitlines()[-20:])
             # subtitles burn (optional)
             vf_chain = []
+            # Optional hook overlay for first seconds
+            try:
+                hook_text = (os.environ.get("YTC_HOOK_TEXT") or "").strip()
+                hook_sec = float(os.environ.get("YTC_HOOK_SEC", "3") or "3")
+            except Exception:
+                hook_text, hook_sec = "", 3.0
+            if hook_text:
+                # sanitize drawtext input
+                ht = hook_text.replace("'", "\'").replace(":", r"\:")
+                # Slightly large font, centered at top with semi-transparent box
+                hook_style = (
+                    "drawtext=fontfile=/System/Library/Fonts/Arial.ttf:" 
+                    f"text='{ht}':fontcolor=white:fontsize=48:x=(w-text_w)/2:y=80:"
+                    "box=1:boxcolor=0x00000088:boxborderw=10:enable='between(t,0,"
+                    f"{hook_sec:.2f})'"
+                )
+                vf_chain.append(hook_style)
             # For shorts, prioritize panel visuals over text: hide burned-in subs unless explicitly enabled
             short_allow_subs = os.environ.get("YTC_SHORT_SUBS", "0") == "1"
             if captions_file and captions_file.exists() and not (spec.format == "vertical" and not short_allow_subs):

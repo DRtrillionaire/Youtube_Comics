@@ -14,7 +14,7 @@ def _write_manifest(base: Path, variant: str, ok: bool = True, width: int = 1080
         "story": "Test Story",
         "id": "hl_t1",
         "variant": variant,
-        "panels": ["/abs/p1.png", "/abs/p2.png"],
+        "panels": ["/abs/p1.png", "/abs/p2.png", "/abs/p3.png"],
         "narration": "Test narration",
         "ssml": str(base / f"{variant}.ssml"),
         "audio": str(base / f"{variant}.mp3"),

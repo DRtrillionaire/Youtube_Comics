@@ -28,6 +28,7 @@ from services.compliance.audit import write_action
 from core.logging import configure_logging
 from core.settings import get_settings
 from services.quality.manifest_validation import validate_highlight_manifest
+from services.quality.shorts_quality import gate as quality_gate
 
 # Background services
 try:
@@ -290,6 +291,9 @@ async def api_highlight_queue(req: HighlightQueueRequest, force: bool | None = F
         ok, problems = validate_highlight_manifest(manifest, var)
         if not ok:
             raise HTTPException(status_code=422, detail={"message": "manifest validation failed", "problems": problems})
+        allowed, report = quality_gate(manifest)
+        if not allowed:
+            return {"success": False, "message": "quality gate failed", "data": report.to_dict()}
     item = PublishItem(id=hid, story=story, kind="highlight", mp4=str(mp4.resolve()), manifest=str(manifest.resolve()), variant=var)
     enqueue_publish(item)
     log_event("highlight_queued", {"id": hid, "story": story, "variant": var})
